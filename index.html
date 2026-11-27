@@ -104,6 +104,46 @@ ul.work li::marker{color:var(--accent)}
 .sv .down p b{display:block;font-family:var(--display);font-weight:600;font-size:1.25rem;line-height:1.3;margin-bottom:4px}
 .sv .src{display:block;margin-top:10px;font-family:var(--ui);font-size:.74rem;color:var(--ewha-soft)}
 @media (max-width:980px){.sv{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:14px}.sv .col2{grid-row:auto;grid-template-rows:auto}}
+.dg{--warn:#B0462E;display:grid;grid-template-columns:minmax(0,1fr) 140px minmax(0,1.75fr);grid-template-rows:auto 1fr;gap:10px 0;margin:14px 0 6px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dg{--warn:#F08A70}}
+:root[data-theme="dark"] .dg{--warn:#F08A70}
+.dq{font-family:var(--ui);font-size:.78rem;font-weight:500;color:var(--muted);display:flex;gap:8px;align-items:baseline;line-height:1.3}
+.dq span{flex:none;font-weight:600;font-size:.7rem;letter-spacing:.06em;color:var(--bg);background:var(--accent);border-radius:3px;padding:2px 6px}
+.dq.q2{justify-content:center;text-align:center;flex-direction:column;align-items:center;gap:4px}
+.ideal{background:var(--ewha);color:var(--ewha-ink);border-radius:8px;padding:20px;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.dk{font-family:var(--display);font-weight:600;font-size:1.45rem;line-height:1.1}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills span{font-family:var(--display);font-weight:600;font-size:1.25rem;padding:4px 14px;border-radius:999px;background:var(--ewha-ink);color:var(--ewha)}
+.dn{font-size:.92rem;line-height:1.45;color:var(--ewha-ink)}
+.dn b{font-weight:600}
+.ideal .dp{color:var(--ewha-soft)}
+.dp{font-family:var(--ui);font-size:.72rem;font-weight:500;color:var(--muted);margin:0}
+.why{position:relative;display:flex;align-items:center;justify-content:center}
+.why::before{content:"";position:absolute;left:10px;right:14px;top:50%;height:3px;margin-top:-1px;background:var(--accent)}
+.why::after{content:"";position:absolute;right:4px;top:calc(50% - 8px);border-left:13px solid var(--accent);border-top:8px solid transparent;border-bottom:8px solid transparent}
+.why span{position:relative;transform:translateY(-26px);font-family:var(--ui);font-size:.74rem;line-height:1.3;color:var(--accent);text-align:center;padding:0 10px;font-weight:600}
+.rows{display:flex;flex-direction:column;gap:10px}
+.rw{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1.25fr);align-items:center;row-gap:6px;border:1px solid var(--rule);border-radius:8px;padding:14px 16px}
+.rw .dp{grid-column:1/-1}
+.pr{font-family:var(--display);font-weight:600;font-size:1.2rem;line-height:1.2;border:2px solid var(--ewha);border-radius:6px;padding:10px 12px;text-align:center}
+.ar{height:2px;background:var(--muted);position:relative;margin:0 6px}
+.ar::after{content:"";position:absolute;right:-2px;top:-5px;border-left:8px solid var(--muted);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.oc{display:flex;flex-direction:column;gap:2px}
+.oc s{font-family:var(--ui);font-size:.85rem;color:var(--muted);text-decoration-thickness:1.5px}
+.oc b{font-family:var(--display);font-weight:600;font-size:1.45rem;line-height:1.15;color:var(--warn)}
+.rlab{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1.25fr);padding:0 17px;font-family:var(--ui);font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);order:-1}
+.rlab .x{color:var(--warn)}
+.ideal{grid-column:1}.why{grid-column:2}.rows{grid-column:3}
+@media (max-width:900px){
+  .dg{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+  .dq.q2{flex-direction:row;justify-content:flex-start}
+  .dq.q1{order:1}.ideal{order:2}.dq.q2{order:3}.why{order:4;height:54px}.dq.q3{order:5}.rows{order:6}
+  .ideal,.why,.rows{grid-column:1}
+  .why span{transform:none;background:var(--bg);padding:2px 6px}
+  .why::before{left:50%;right:auto;top:4px;bottom:12px;width:2px;height:auto}
+  .why::after{right:auto;left:calc(50% - 6px);top:auto;bottom:2px;border-left:7px solid transparent;border-right:7px solid transparent;border-top:10px solid var(--accent);border-bottom:0}
+}
+@media (max-width:480px){.rw,.rlab{grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr)}.pr{font-size:1.02rem;padding:8px}.oc b{font-size:1.2rem}}
 .qmap2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:12px 0 4px}
 .qbox{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border-radius:6px;background:var(--ewha);color:var(--ewha-ink);text-decoration:none}
 .qbox .t{font-family:var(--ui);font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ewha-soft);margin-bottom:2px}
@@ -200,18 +240,34 @@ ul.work li::marker{color:var(--accent)}
       <p class="label">Research</p>
       <p class="question">What makes a startup a startup?<br>Why do new ventures strive to embody an idealized image of a startup, and what are the consequences of the practices they adopt?</p>
 
-      <div class="qmap2" aria-label="Research map">
-        <a class="qbox" href="#r-ideal">
-          <span class="t">The ideal &amp; why</span>
-          <p><b>Not self-made.</b> Shaped by support intermediaries.</p>
-          <span class="src">Made at the Gate</span>
-        </a>
-        <a class="qbox" href="#r-practice">
-          <span class="t">The practices &amp; their consequences</span>
-          <p><b>Nicknames instead of ranks</b> → less connection</p>
-          <p><b>Joining a popular category</b> → funding penalty</p>
-          <span class="src">Dehierarchized but Not Connected · When Big Firms Stumble</span>
-        </a>
+      <div class="dg" role="img" aria-label="Research diagram. Q1: the idealized startup is horizontal and self-made, an ideal learned through support intermediaries (Made at the Gate). Q2: to be recognized as startups, ventures adopt symbolic practices. Q3: calling each other by nicknames instead of ranks was expected to bring horizontal communication but led to less connection (Dehierarchized but Not Connected); joining a popular category was expected to bring legitimacy but led to a funding penalty when a large firm in the category stumbled (When Big Firms Stumble).">
+        <div class="dq q1"><span>Q1</span>What makes a startup a startup?</div>
+        <div class="dq q2"><span>Q2</span>Why strive for it?</div>
+        <div class="dq q3"><span>Q3</span>What are the consequences?</div>
+
+        <div class="ideal">
+          <p class="dk">The idealized startup</p>
+          <div class="pills"><span>Horizontal</span><span>Self-made</span></div>
+          <p class="dn">…but this ideal is <b>learned from support intermediaries</b>, not self-made.</p>
+          <p class="dp">Made at the Gate</p>
+        </div>
+        <div class="why"><span>to be recognized as a startup (legitimacy)</span></div>
+
+        <div class="rows">
+          <div class="rw">
+            <div class="pr">Nicknames<br>instead of ranks</div>
+            <div class="ar"></div>
+            <div class="oc"><s>Horizontal communication</s><b>Less connection</b></div>
+            <p class="dp">Dehierarchized but Not Connected</p>
+          </div>
+          <div class="rw">
+            <div class="pr">Joining a<br>popular category</div>
+            <div class="ar"></div>
+            <div class="oc"><s>Borrowed legitimacy</s><b>Funding penalty</b></div>
+            <p class="dp">When Big Firms Stumble, Startups Pay</p>
+          </div>
+          <div class="rlab"><span>Symbolic practice</span><span></span><span>Expected <span class="x">→</span> Actual</span></div>
+        </div>
       </div>
 
       <div class="stage" id="r-ideal">
