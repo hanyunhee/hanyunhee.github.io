@@ -87,7 +87,7 @@ ul.work li::marker{color:var(--accent)}
 .flow .node span:last-child{font-family:var(--ui);font-size:.74rem;color:var(--muted)}
 .flow .arw{flex:0 0 18px;align-self:center;height:1px;background:var(--muted);position:relative}
 .flow .arw::after{content:"";position:absolute;right:-1px;top:-4px;border-left:6px solid var(--muted);border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
-.sv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto auto;gap:0 16px;margin:12px 0 4px}
+.sv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto auto;gap:0 16px;margin:12px 0 4px}
 .sv .col2{display:grid;grid-row:span 3;grid-template-rows:subgrid;border:1px solid var(--rule);border-radius:6px;overflow:hidden;color:inherit;text-decoration:none}
 .sv .col2:hover{border-color:var(--accent)}
 .sv h3{margin:0;padding:18px 20px 0;font-family:var(--display);font-weight:600;font-size:1.6rem;line-height:1.1;color:var(--fg);background:var(--bg)}
@@ -103,7 +103,7 @@ ul.work li::marker{color:var(--accent)}
 .sv .down p{font-size:.97rem;line-height:1.5}
 .sv .down p b{display:block;font-family:var(--display);font-weight:600;font-size:1.25rem;line-height:1.3;margin-bottom:4px}
 .sv .src{display:block;margin-top:10px;font-family:var(--ui);font-size:.74rem;color:var(--ewha-soft)}
-@media (max-width:760px){.sv{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:14px}.sv .col2{grid-row:auto;grid-template-rows:auto}}
+@media (max-width:980px){.sv{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:14px}.sv .col2{grid-row:auto;grid-template-rows:auto}}
 .stage{display:flex;flex-direction:column;gap:6px;margin-top:22px}
 .stg{font-family:var(--display);font-weight:600;font-size:1.45rem;line-height:1.2;color:var(--fg)}
 .stg span{font-family:var(--ui);font-size:.75rem;font-weight:600;letter-spacing:.08em;color:var(--accent);margin-right:6px;vertical-align:middle}
@@ -164,11 +164,11 @@ ul.work li::marker{color:var(--accent)}
       <p class="lead">I study entrepreneurship through the lens of organization theory. As an undergraduate I co-founded Shelfie, a reading-log platform, and interned at a startup to learn how startups are supposed to work. What I saw instead was how hard startups, mine included, work to look like startups. My research asks what this idealized image of the startup is, why new ventures chase it, and what the practices it inspires actually do for the ventures that adopt them.</p>
       <p>My current work examines:</p>
       <ul class="work">
-        <li>how a scandal at a large firm spills over to uninvolved startups in its category and cuts their funding (<b>Best Paper Award, 1st Place, KASBA 2026</b>);</li>
-        <li>how support intermediaries shape which outsider ideas come to be seen as novel;</li>
-        <li>how structures designed to look decentralized can reduce hierarchy without connecting people;</li>
-        <li>how a social enterprise keeps its core model while changing its form to grow.</li>
+        <li><b>Horizontal:</b> how removing hierarchical cues can reduce hierarchy without connecting people;</li>
+        <li><b>Self-made:</b> how support intermediaries shape the character that new ventures present as their own;</li>
+        <li><b>Legitimate:</b> how a scandal at a large firm spills over to uninvolved startups in its category and cuts their funding (<b>Best Paper Award, 1st Place, KASBA 2026</b>).</li>
       </ul>
+      <p>Together, these studies ask when and why practices adopted to enact an identity may produce unintended outcomes.</p>
       <p class="statement">I am applying to PhD programs in Management for Fall 2027.</p>
       <p>I am advised by Prof. Sang-Joon Kim at Ewha Womans University, where I also earned my B.B.A.</p>
     </section>
@@ -177,22 +177,27 @@ ul.work li::marker{color:var(--accent)}
       <p class="label">Research</p>
       <p class="question">What makes a startup a “startup”?<br>Why do new ventures chase that ideal, and what does it do to them?</p>
 
-      <div class="sv" aria-label="Research map: how startups look versus what I find">
+      <div class="sv" aria-label="Research map: how startups present themselves versus what I find">
         <a class="col2" href="#r-flat">
-          <h3>Decentralized</h3>
-          <div class="up"><span class="t">On the surface</span><p>“Without ranks, we connect more freely.”</p></div>
-          <div class="down"><span class="t">In reality</span><p><b>Without ranks, they connect less.</b> The ranks were also the routes for reaching out; once they are gone, people hold back.</p><span class="src">Dehierarchized but Not Connected</span></div>
+          <h3>Horizontal</h3>
+          <div class="up"><span class="t">On the surface</span><p>“Drop the ranks, and we become horizontal.”</p></div>
+          <div class="down"><span class="t">In reality</span><p><b>Removing hierarchy does not connect people.</b> Removing vertical hierarchy and building horizontal relationships are separate processes.</p><span class="src">Dehierarchized but Not Connected</span></div>
         </a>
-        <a class="col2" href="#r-new">
-          <h3>Innovative</h3>
-          <div class="up"><span class="t">On the surface</span><p>“Our novelty is our own.”</p></div>
-          <div class="down"><span class="t">In reality</span><p><b>Their novelty is not theirs alone.</b> Support intermediaries shape what counts as new, and startups depend heavily on the categories they belong to.</p><span class="src">Made at the Gate · When Big Firms Stumble, Startups Pay</span></div>
+        <a class="col2" href="#r-self">
+          <h3>Self-made</h3>
+          <div class="up"><span class="t">On the surface</span><p>“We created something the world had never seen.”</p></div>
+          <div class="down"><span class="t">In reality</span><p><b>Their character is not formed alone.</b> It takes shape through interactions with the support intermediaries they pass through.</p><span class="src">Made at the Gate</span></div>
+        </a>
+        <a class="col2" href="#r-legit">
+          <h3>Legitimate</h3>
+          <div class="up"><span class="t">On the surface</span><p>“Join a popular category, and its legitimacy rubs off.”</p></div>
+          <div class="down"><span class="t">In reality</span><p><b>Categories transfer costs, too.</b> When a large firm in the category faces backlash, bystander startups are penalized in fundraising.</p><span class="src">When Big Firms Stumble, Startups Pay</span></div>
         </a>
       </div>
 
       <div class="stage" id="r-flat">
-        <p class="stg">Decentralized</p>
-        <p class="sint">Startups redesign their structures to look decentralized, expecting freer communication and faster ideas. Do those designs deliver what they promise?</p>
+        <p class="stg"><span>1</span>Horizontal</p>
+        <p class="sint">At a startup internship, we were suddenly told to call each other by nicknames instead of ranks. Can such practices actually make an organization horizontal and bring the communication and creativity they promise?</p>
         <article class="pp">
           <p class="pstat">Working Paper</p>
           <h3>Dehierarchized but Not Connected: The Decoupling of Vertical and Lateral Governance</h3>
@@ -209,9 +214,9 @@ ul.work li::marker{color:var(--accent)}
         </article>
       </div>
 
-      <div class="stage" id="r-new">
-        <p class="stg">Innovative</p>
-        <p class="sint">Startups present themselves as pioneers with ideas of their own. Where does that novelty come from, and what does the legitimacy behind it cost?</p>
+      <div class="stage" id="r-self">
+        <p class="stg"><span>2</span>Self-made</p>
+        <p class="sint">Startups, mine included, describe themselves as creating something the world had never seen. Interning at another startup, I saw a “pioneering” product take shape around the requirements of a support program. Is a startup’s character really something it creates on its own?</p>
         <article class="pp">
           <p class="pstat">Working Paper</p>
           <h3>Made at the Gate: How Support Intermediaries Constitute Outsider Innovation in Social Entrepreneurship</h3>
@@ -223,6 +228,11 @@ ul.work li::marker{color:var(--accent)}
             <li>2026 The Korean Society of Business Venturing and Entrepreneurship Spring Conference (South Korea)*</li>
           </ul>
         </article>
+      </div>
+
+      <div class="stage" id="r-legit">
+        <p class="stg"><span>3</span>Legitimate</p>
+        <p class="sint">When scandals over undisclosed sponsored content broke, the influencer marketing startups in my coworking office all pulled out together. Can categories transfer negative effects as well as legitimacy?</p>
         <article class="pp">
           <p class="pstat">Working Paper</p>
           <h3>When Big Firms Stumble, Startups Pay: Category Spillover and Startup Responses</h3>
@@ -242,19 +252,8 @@ ul.work li::marker{color:var(--accent)}
       </div>
 
       <div class="stage" id="r-core">
-        <p class="stg">Ongoing work and next questions</p>
-        <p class="sint">Next, I ask what the idealized startup is, how it spreads, and when living up to it helps or hurts a venture, tracing the ideal in the language of founders, investors, and intermediaries and testing its consequences with large-scale venture data.</p>
-        <article class="pp">
-          <p class="pstat">Work in Progress</p>
-          <h3>Glocalization Strategy of a Korean Social Venture</h3>
-          <p class="pau">Do, B., Kim, S.-J., Noh, S.-C., &amp; <b>Han, Y.</b></p>
-          <p>A field case study of JUMP, a social enterprise that has kept its core model, triangular mentoring, while changing its form to work with large corporate partners and prepare for global expansion.</p>
-          <p class="plab">Presentations</p>
-          <ul>
-            <li>2026 IRKOM Research Project, Final Presentation, Yonsei University (Seoul, South Korea)</li>
-            <li>2025 IRKOM Research Project, Interim Presentation, Yonsei University (Seoul, South Korea)</li>
-          </ul>
-        </article>
+        <p class="stg">What ties them together</p>
+        <p class="sint">Many startups may take for granted the practices that make them look like startups, without asking whether those practices achieve what they expect. Even when results fail to appear, they may focus on being recognized for an ideal identity rather than reexamining their practices. This leads me to ask when and why practices adopted to enact an identity may produce unintended outcomes.</p>
       </div>
 
       <p class="pnote">* Presented under an earlier title</p>
