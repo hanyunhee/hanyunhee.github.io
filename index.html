@@ -104,6 +104,13 @@ ul.work li::marker{color:var(--accent)}
 .sv .down p b{display:block;font-family:var(--display);font-weight:600;font-size:1.25rem;line-height:1.3;margin-bottom:4px}
 .sv .src{display:block;margin-top:10px;font-family:var(--ui);font-size:.74rem;color:var(--ewha-soft)}
 @media (max-width:980px){.sv{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:14px}.sv .col2{grid-row:auto;grid-template-rows:auto}}
+.qmap2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:12px 0 4px}
+.qbox{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border-radius:6px;background:var(--ewha);color:var(--ewha-ink);text-decoration:none}
+.qbox .t{font-family:var(--ui);font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ewha-soft);margin-bottom:2px}
+.qbox p{font-size:1rem}
+.qbox b{font-family:var(--display);font-weight:600;font-size:1.2rem}
+.qbox .src{font-family:var(--ui);font-size:.74rem;color:var(--ewha-soft);margin-top:auto;padding-top:6px}
+@media (max-width:760px){.qmap2{grid-template-columns:minmax(0,1fr)}}
 .qmap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:16px;margin:12px 0 4px}
 .qp{border:1px solid var(--rule);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
 .qh{padding:16px 20px;background:repeating-linear-gradient(135deg,var(--bg) 0 9px,var(--tint) 9px 10px);border-bottom:2px dashed var(--rule)}
@@ -193,37 +200,22 @@ ul.work li::marker{color:var(--accent)}
       <p class="label">Research</p>
       <p class="question">What makes a startup a startup?<br>Why do new ventures strive to embody an idealized image of a startup, and what are the consequences of the practices they adopt?</p>
 
-      <div class="qmap" aria-label="Research map: my two questions and the studies that answer them">
-        <div class="qp">
-          <div class="qh"><span class="t">The ideal and why</span><p>What is the idealized startup, and why do ventures strive to embody it?</p></div>
-          <div class="qb"><a href="#r-ideal">
-            <p><span class="k">The ideal</span>Startups long to be horizontal and present themselves as self-made, creating their character free from outside influence.</p>
-            <p style="margin-top:12px"><span class="k">What I find</span><b>Their character is not formed independently.</b> New ventures learn what a “startup” is through support intermediaries, an obligatory step for legitimacy, and their character takes shape in those interactions.</p>
-            <span class="src">Made at the Gate</span></a>
-          </div>
-        </div>
-        <div class="qp">
-          <div class="qh"><span class="t">The practices and their consequences</span><p>Do the symbolic practices ventures adopt bring the results they expect?</p></div>
-          <div class="qb">
-            <a class="prow" href="#r-flat">
-              <p><span class="k">Practice</span>Calling each other by nicknames instead of ranks</p>
-              <p><span class="k">Expected</span>Horizontal communication and creativity</p>
-              <p><span class="k">Actual</span><b>People struggled more to interact.</b></p>
-              <span class="src">Dehierarchized but Not Connected</span>
-            </a>
-            <a class="prow" href="#r-legit">
-              <p><span class="k">Practice</span>Entering a popular category</p>
-              <p><span class="k">Expected</span>Legitimacy spillover</p>
-              <p><span class="k">Actual</span><b>Penalized in fundraising</b> when a large firm in the category faces backlash.</p>
-              <span class="src">When Big Firms Stumble, Startups Pay</span>
-            </a>
-          </div>
-        </div>
+      <div class="qmap2" aria-label="Research map">
+        <a class="qbox" href="#r-ideal">
+          <span class="t">The ideal &amp; why</span>
+          <p><b>Not self-made.</b> Shaped by support intermediaries.</p>
+          <span class="src">Made at the Gate</span>
+        </a>
+        <a class="qbox" href="#r-practice">
+          <span class="t">The practices &amp; their consequences</span>
+          <p><b>Nicknames instead of ranks</b> → less connection</p>
+          <p><b>Joining a popular category</b> → funding penalty</p>
+          <span class="src">Dehierarchized but Not Connected · When Big Firms Stumble</span>
+        </a>
       </div>
 
       <div class="stage" id="r-ideal">
         <p class="stg">The ideal and why ventures pursue it</p>
-        <p class="sint">Startups, mine included, describe themselves as creating something the world had never seen. Interning at another startup, I saw a “pioneering” product take shape around the requirements of a support program. Is a startup’s character really something it creates on its own?</p>
         <article class="pp">
           <p class="pstat">Working Paper</p>
           <h3>Made at the Gate: How Support Intermediaries Constitute Outsider Innovation in Social Entrepreneurship</h3>
@@ -239,8 +231,6 @@ ul.work li::marker{color:var(--accent)}
 
       <div class="stage" id="r-practice">
         <p class="stg">The practices and their consequences</p>
-        <p class="sint">Startups adopt practices that make them look like startups. Do those practices bring the results they expect?</p>
-        <p class="ori" id="r-flat">At a startup internship, we were suddenly told to call each other by nicknames instead of ranks.</p>
         <article class="pp">
           <p class="pstat">Working Paper</p>
           <h3>Dehierarchized but Not Connected: The Decoupling of Vertical and Lateral Governance</h3>
@@ -255,7 +245,6 @@ ul.work li::marker{color:var(--accent)}
             <li>2025 Korean Career·Entrepreneurship &amp; Business Association Fall Conference (South Korea)*</li>
           </ul>
         </article>
-        <p class="ori" id="r-legit">When scandals over undisclosed sponsored content broke, the influencer marketing startups in my coworking office all pulled out together.</p>
         <article class="pp">
           <p class="pstat">Working Paper</p>
           <h3>When Big Firms Stumble, Startups Pay: Category Spillover and Startup Responses</h3>
@@ -276,7 +265,7 @@ ul.work li::marker{color:var(--accent)}
 
       <div class="stage" id="r-core">
         <p class="stg">What ties them together</p>
-        <p class="sint">Many startups may take for granted the practices that make them look like startups, without asking whether those practices achieve what they expect. Even when results fail to appear, they may focus on being recognized for an ideal identity rather than reexamining their practices. This leads me to ask when and why practices adopted to enact an identity may produce unintended outcomes.</p>
+        <p class="sint">When and why do practices adopted to enact an identity produce unintended outcomes?</p>
       </div>
 
       <p class="pnote">* Presented under an earlier title</p>
