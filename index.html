@@ -151,6 +151,17 @@ ul.work li::marker{color:var(--accent)}
 .pills>div{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
 .oc i{font-style:normal;font-family:var(--display);font-weight:600;font-size:1.2rem;color:var(--accent);line-height:1.15}
 .oc b{font-size:1.3rem}
+.dg{--p1:#2F6FA3;--p2:#B7791F;--p3:#8A4A9E}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dg{--p1:#7FB3E0;--p2:#E3B064;--p3:#C79BD8}}
+:root[data-theme="dark"] .dg{--p1:#7FB3E0;--p2:#E3B064;--p3:#C79BD8}
+.c1{--pc:var(--p1)}.c2{--pc:var(--p2)}.c3{--pc:var(--p3)}
+.pills>div span{background:var(--pc);color:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pills>div span{color:#10181A}}
+:root[data-theme="dark"] .pills>div span{color:#10181A}
+.pills>div .dp{color:var(--ewha-ink);border-left:3px solid var(--pc);padding-left:7px}
+.rw.c1,.rw.c3{border-color:var(--pc);border-width:1.5px;border-left-width:6px}
+.rw .pr{border-color:var(--pc)}
+.rw>.dp{color:var(--pc);font-weight:600}
 .qmap2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:12px 0 4px}
 .qbox{display:flex;flex-direction:column;gap:6px;padding:18px 20px;border-radius:6px;background:var(--ewha);color:var(--ewha-ink);text-decoration:none}
 .qbox .t{font-family:var(--ui);font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ewha-soft);margin-bottom:2px}
@@ -254,28 +265,27 @@ ul.work li::marker{color:var(--accent)}
 
         <div class="ideal">
           <p class="dk">The idealized startup</p>
-          <p class="eg">Aspects I study, e.g.</p>
           <div class="pills">
-            <div><span>Horizontal</span><p class="dp">Dehierarchized but Not Connected</p></div>
-            <div><span>Self-made</span><p class="dp">Made at the Gate</p></div>
+            <div class="c1"><span>Horizontal</span><p class="dp">Dehierarchized but Not Connected</p></div>
+            <div class="c2"><span>Self-made</span><p class="dp">Made at the Gate</p></div>
           </div>
         </div>
         <div class="why"><span>to be recognized as a startup (legitimacy)</span></div>
 
         <div class="rows">
-          <div class="rw">
+          <div class="rw c1">
             <div class="pr">Nicknames<br>instead of ranks</div>
             <div class="ar"></div>
-            <div class="oc"><i>Less hierarchy</i><b>+ Less connection</b></div>
+            <div class="oc"><i>Vertical hierarchy removed</i><b>+ Lateral connection weakened</b></div>
             <p class="dp">Dehierarchized but Not Connected</p>
           </div>
-          <div class="rw">
+          <div class="rw c3">
             <div class="pr">Joining a<br>popular category</div>
             <div class="ar"></div>
-            <div class="oc"><i>Borrowed legitimacy</i><b>+ Funding penalty</b></div>
+            <div class="oc"><i>Legitimacy spillover</i><b>+ Stigma spillover</b></div>
             <p class="dp">When Big Firms Stumble, Startups Pay</p>
           </div>
-          <div class="rlab"><span>Symbolic practices, e.g.</span><span></span><span>Expected <span class="x">+ Unintended</span></span></div>
+          <div class="rlab"><span>Symbolic practices</span><span></span><span>Expected <span class="x">+ Unintended</span></span></div>
         </div>
       </div>
 
