@@ -104,7 +104,7 @@ ul.work li::marker{color:var(--accent)}
 .sv .down p b{display:block;font-family:var(--display);font-weight:600;font-size:1.25rem;line-height:1.3;margin-bottom:4px}
 .sv .src{display:block;margin-top:10px;font-family:var(--ui);font-size:.74rem;color:var(--ewha-soft)}
 @media (max-width:980px){.sv{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:14px}.sv .col2{grid-row:auto;grid-template-rows:auto}}
-.dg{--warn:#B0462E;display:grid;grid-template-columns:minmax(0,1fr) 140px minmax(0,1.75fr);grid-template-rows:auto 1fr;gap:10px 0;margin:14px 0 6px}
+.dg{--warn:#A4523A;display:grid;grid-template-columns:minmax(0,1fr) 140px minmax(0,1.75fr);grid-template-rows:auto 1fr;gap:10px 0;margin:14px 0 6px}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dg{--warn:#F08A70}}
 :root[data-theme="dark"] .dg{--warn:#F08A70}
 .dq{font-family:var(--ui);font-size:.78rem;font-weight:500;color:var(--muted);display:flex;gap:8px;align-items:baseline;line-height:1.3}
@@ -151,13 +151,11 @@ ul.work li::marker{color:var(--accent)}
 .pills>div{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
 .oc i{font-style:normal;font-family:var(--display);font-weight:600;font-size:1.2rem;color:var(--accent);line-height:1.15}
 .oc b{font-size:1.3rem}
-.dg{--p1:#2F6FA3;--p2:#B7791F;--p3:#8A4A9E}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dg{--p1:#7FB3E0;--p2:#E3B064;--p3:#C79BD8}}
-:root[data-theme="dark"] .dg{--p1:#7FB3E0;--p2:#E3B064;--p3:#C79BD8}
+.dg{--p1:#4E8C6E;--p2:#A88A47;--p3:#5C7E8C}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dg{--p1:#8CC4A5;--p2:#D4B77A;--p3:#9BB8C4}}
+:root[data-theme="dark"] .dg{--p1:#8CC4A5;--p2:#D4B77A;--p3:#9BB8C4}
 .c1{--pc:var(--p1)}.c2{--pc:var(--p2)}.c3{--pc:var(--p3)}
-.pills>div span{background:var(--pc);color:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pills>div span{color:#10181A}}
-:root[data-theme="dark"] .pills>div span{color:#10181A}
+.pills>div span{background:var(--ewha-ink);color:var(--ewha);box-shadow:inset 0 -4px 0 var(--pc)}
 .pills>div .dp{color:var(--ewha-ink);border-left:3px solid var(--pc);padding-left:7px}
 .rw.c1,.rw.c3{border-color:var(--pc);border-width:1.5px;border-left-width:6px}
 .rw .pr{border-color:var(--pc)}
