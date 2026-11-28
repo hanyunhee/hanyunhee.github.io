@@ -189,6 +189,11 @@ ul.work li::marker{color:var(--accent)}
 .stg span{font-family:var(--ui);font-size:.75rem;font-weight:600;letter-spacing:.08em;color:var(--accent);margin-right:6px;vertical-align:middle}
 .sint{color:var(--muted);font-style:italic}
 @media (max-width:560px){.flow{flex-direction:column}.flow .arw{display:none}}
+.pp.c1{--pc:#4E8C6E}.pp.c2{--pc:#A88A47}.pp.c3{--pc:#5C7E8C}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pp.c1{--pc:#8CC4A5}:root:not([data-theme="light"]) .pp.c2{--pc:#D4B77A}:root:not([data-theme="light"]) .pp.c3{--pc:#9BB8C4}}
+:root[data-theme="dark"] .pp.c1{--pc:#8CC4A5}:root[data-theme="dark"] .pp.c2{--pc:#D4B77A}:root[data-theme="dark"] .pp.c3{--pc:#9BB8C4}
+.pp[class*=" c"]{border-left:4px solid var(--pc);padding-left:16px;border-top:0;margin-top:14px}
+.ptag{margin-left:8px;padding:2px 8px;border-radius:999px;border:1px solid var(--pc);color:var(--pc);letter-spacing:.04em;text-transform:none;font-weight:600}
 .ph{font-family:var(--display);font-weight:600;font-size:1.6rem;margin:28px 0 0}
 .pp{display:flex;flex-direction:column;gap:6px;padding-block:16px;border-top:1px solid var(--rule)}
 .pp h3{font-family:var(--body);font-weight:600;font-size:1.08rem;line-height:1.35;margin:0}
@@ -244,10 +249,11 @@ ul.work li::marker{color:var(--accent)}
       <p class="lead">I study entrepreneurship through the lens of organization theory. As an undergraduate I co-founded Shelfie, a reading-log platform, and interned at a startup to learn how startups are supposed to work. What I saw instead was how hard startups, mine included, work to look like startups. My research asks what this idealized image of the startup is, why new ventures chase it, and what the practices it inspires actually do for the ventures that adopt them.</p>
       <p>My current work examines:</p>
       <ul class="work">
-        <li><b>The ideal and why:</b> how new ventures learn what a “startup” is through support intermediaries, and how their character takes shape in those interactions;</li>
-        <li><b>The practices and their consequences:</b> how removing hierarchical cues can leave people less connected, and how a scandal at a large firm spills over to uninvolved startups in its category and cuts their funding (<b>Best Paper Award, 1st Place, KASBA 2026</b>).</li>
+        <li><b>Horizontal:</b> how replacing ranks with nicknames removes vertical hierarchy but weakens lateral connection;</li>
+        <li><b>Self-made:</b> how support intermediaries shape the character that new ventures present as their own;</li>
+        <li><b>Legitimacy spillover:</b> how joining a popular category also brings stigma spillover when a large firm in it stumbles (<b>Best Paper Award, 1st Place, KASBA 2026</b>).</li>
       </ul>
-      <p>Together, these studies ask when and why practices adopted to enact an identity may produce unintended outcomes.</p>
+      <p>Together, these studies ask when and why practices adopted to enact an identity produce unintended outcomes.</p>
       <p class="statement">I am applying to PhD programs in Management for Fall 2027.</p>
       <p>I am advised by Prof. Sang-Joon Kim at Ewha Womans University, where I also earned my B.B.A.</p>
     </section>
@@ -287,28 +293,13 @@ ul.work li::marker{color:var(--accent)}
         </div>
       </div>
 
-      <div class="stage" id="r-ideal">
-        <p class="stg">The ideal and why ventures pursue it</p>
-        <article class="pp">
-          <p class="pstat">Working Paper</p>
-          <h3>Made at the Gate: How Support Intermediaries Constitute Outsider Innovation in Social Entrepreneurship</h3>
-          <p class="pau">Ro, E., <b>Han, Y.</b>, &amp; Kim, S.-J.</p>
-          <p>This qualitative study shows that the novelty of outsider ventures does not arise from the ventures alone. Support intermediaries screen and translate outsiders’ ideas as they let them into the entrepreneurial ecosystem, and the gate a venture passes through shapes how it defines itself and which of its ideas come to be recognized as novel. Targeted at <i>Academy of Management Journal</i>.</p>
-          <p class="plab">Presentations</p>
-          <ul>
-            <li>2026 The Korean Academic Society of Business Administration (KASBA) Summer Joint Conference (South Korea)</li>
-            <li>2026 The Korean Society of Business Venturing and Entrepreneurship Spring Conference (South Korea)*</li>
-          </ul>
-        </article>
-      </div>
-
-      <div class="stage" id="r-practice">
-        <p class="stg">The practices and their consequences</p>
-        <article class="pp">
-          <p class="pstat">Working Paper</p>
+      <div class="stage" id="r-papers">
+        <p class="stg">Papers</p>
+        <article class="pp c1">
+          <p class="pstat">Working Paper <span class="ptag">Q1 Horizontal · Q3 Nicknames instead of ranks</span></p>
           <h3>Dehierarchized but Not Connected: The Decoupling of Vertical and Lateral Governance</h3>
           <p class="pau"><b>Han, Y.</b>, &amp; Kim, S.-J.</p>
-          <p>Flattening an organization involves two distinct axes: vertical dehierarchization, which reduces hierarchical pressure, and lateral horizontalization, which creates connection and collaboration among equals. Drawing on a longitudinal study of Korean university peer communities that deliberately weakened their senior–junior order, this paper shows that the two can be decoupled: practices that removed hierarchical cues succeeded on the vertical axis but failed on the lateral one, because the cues that produced hierarchy had also been the routes through which members approached one another. Organizations that seek to become horizontal must therefore design both axes, not just remove hierarchy.</p>
+          <p>Startups long to be horizontal, and replace ranks with nicknames to get there. Flattening an organization involves two distinct axes: vertical dehierarchization, which reduces hierarchical pressure, and lateral horizontalization, which creates connection and collaboration among equals. Drawing on a longitudinal study of Korean university peer communities that deliberately weakened their senior–junior order, this paper shows that the two can be decoupled: practices that removed hierarchical cues succeeded on the vertical axis but failed on the lateral one, because the cues that produced hierarchy had also been the routes through which members approached one another. Organizations that seek to become horizontal must therefore design both axes, not just remove hierarchy.</p>
           <p class="plab">Presentations</p>
           <ul>
             <li>2026 Academy of Management Annual Meeting, PDW: Decentralization in Organizations (Philadelphia, US)</li>
@@ -318,11 +309,22 @@ ul.work li::marker{color:var(--accent)}
             <li>2025 Korean Career·Entrepreneurship &amp; Business Association Fall Conference (South Korea)*</li>
           </ul>
         </article>
-        <article class="pp">
-          <p class="pstat">Working Paper</p>
+        <article class="pp c2">
+          <p class="pstat">Working Paper <span class="ptag">Q1 Self-made</span></p>
+          <h3>Made at the Gate: How Support Intermediaries Constitute Outsider Innovation in Social Entrepreneurship</h3>
+          <p class="pau">Ro, E., <b>Han, Y.</b>, &amp; Kim, S.-J.</p>
+          <p>Startups present themselves as self-made, creating their character free from outside influence. This qualitative study shows that the novelty of outsider ventures does not arise from the ventures alone. Support intermediaries screen and translate outsiders’ ideas as they let them into the entrepreneurial ecosystem, and the gate a venture passes through shapes how it defines itself and which of its ideas come to be recognized as novel. Targeted at <i>Academy of Management Journal</i>.</p>
+          <p class="plab">Presentations</p>
+          <ul>
+            <li>2026 The Korean Academic Society of Business Administration (KASBA) Summer Joint Conference (South Korea)</li>
+            <li>2026 The Korean Society of Business Venturing and Entrepreneurship Spring Conference (South Korea)*</li>
+          </ul>
+        </article>
+        <article class="pp c3">
+          <p class="pstat">Working Paper <span class="ptag">Q3 Joining a popular category</span></p>
           <h3>When Big Firms Stumble, Startups Pay: Category Spillover and Startup Responses</h3>
           <p class="pau"><b>Han, Y.</b>, &amp; Kim, S.-J.</p>
-          <p>Startups join categories to borrow legitimacy, but legitimacy is not the only thing that spills over within a category. This paper shows that when a large firm in a category faces a scandal, startups that had no part in it become less likely to raise funding. The penalty depends less on how closely a startup resembles the offending firm than on how much harm the same problem would cause in its own business, and startups that show evaluators they lack the flaw can partly escape it. The setting is the 2018 Cambridge Analytica scandal and Crunchbase data on 51,738 U.S. startups, analyzed with logistic regression in Stata. Targeted at <i>Strategic Management Journal</i>.</p>
+          <p>Startups join popular categories hoping for legitimacy spillover, but stigma can spill over too. This paper shows that when a large firm in a category faces a scandal, startups that had no part in it become less likely to raise funding. The penalty depends less on how closely a startup resembles the offending firm than on how much harm the same problem would cause in its own business, and startups that show evaluators they lack the flaw can partly escape it. The setting is the 2018 Cambridge Analytica scandal and Crunchbase data on 51,738 U.S. startups, analyzed with logistic regression in Stata. Targeted at <i>Strategic Management Journal</i>.</p>
           <p class="plink"><a href="papers/Han_Kim_When_Big_Firms_Stumble_Startups_Pay.pdf" target="_blank" rel="noopener">Read the paper (PDF)</a> · <a href="papers/Han_Kim_When_Big_Firms_Stumble_Startups_Pay_slides.pdf" target="_blank" rel="noopener">Slides (PDF)</a></p>
           <p class="plab">Awards</p>
           <ul>
@@ -338,7 +340,7 @@ ul.work li::marker{color:var(--accent)}
 
       <div class="stage" id="r-core">
         <p class="stg">What ties them together</p>
-        <p class="sint">When and why do practices adopted to enact an identity produce unintended outcomes?</p>
+        <p class="sint">Startups may take for granted the practices that make them look like startups. I ask when and why practices adopted to enact an identity produce unintended outcomes.</p>
       </div>
 
       <p class="pnote">* Presented under an earlier title</p>
