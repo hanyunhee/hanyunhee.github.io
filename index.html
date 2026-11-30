@@ -59,7 +59,10 @@ p{margin:0}
 .label{font-family:var(--ui);font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
 .keys{font-family:var(--ui);font-size:.8rem;font-weight:500;letter-spacing:.02em;color:var(--accent)}
 #p-home b{font-weight:600;color:var(--fg)}
-#p-home .lead{font-size:1.08rem;line-height:1.55}
+#p-home .lead{font-size:1.18rem;line-height:1.6}
+#p-home{min-height:calc(100vh - 84px);justify-content:center;gap:20px;font-size:1.06rem}
+#p-home ul.work{gap:8px}
+#p-home .beyond{margin-top:18px;padding-top:18px;border-top:1px solid var(--rule);font-style:italic;color:var(--muted)}
 ul.work{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px}
 ul.work li::marker{color:var(--accent)}
 .statement{font-family:var(--ui);font-size:.92rem;font-weight:500;background:var(--tint);padding:9px 14px;border-radius:4px}
@@ -219,6 +222,7 @@ ul.work li::marker{color:var(--accent)}
   nav a{padding:6px 12px}
   nav a::after{display:none}
   .contact{margin-top:0}
+  #p-home{min-height:0}
   .arc li,.cv dl{grid-template-columns:minmax(0,1fr);gap:6px}
 }
 </style>
@@ -254,7 +258,8 @@ ul.work li::marker{color:var(--accent)}
         <li>What are the consequences of the practices they adopt?</li>
       </ul>
       <p class="statement">I am applying to PhD programs in Management for Fall 2027.</p>
-      <p>I am advised by Prof. Sang-Joon Kim at Ewha Womans University, where I also earned my B.B.A.</p>
+      <p>I am advised by Prof. Sang-Joon Kim at Ewha Womans University, where I also earned my B.A. in Business Administration.</p>
+      <p class="beyond">If you want to know more about me outside of my research, please visit <a href="beyond/">here</a>.</p>
     </section>
 
     <section class="col" id="p-research" hidden>
@@ -347,9 +352,9 @@ ul.work li::marker{color:var(--accent)}
 
     <section class="col cv" id="p-cv" hidden>
       <p class="label">CV</p>
-      <p>You can download my CV <a href="CV_YunheeHan.pdf?v=20261129f" download>here</a>.</p>
-      <p class="cvnote">Last updated November 29, 2026</p>
-      <iframe class="cvframe" src="CV_YunheeHan.pdf?v=20261129f" title="CV of Yunhee Han"></iframe>
+      <p>You can download my CV <a href="CV_YunheeHan.pdf?v=20261130a" download>here</a>.</p>
+      <p class="cvnote">Last updated November 30, 2026</p>
+      <iframe class="cvframe" src="CV_YunheeHan.pdf?v=20261130a" title="CV of Yunhee Han"></iframe>
     </section>
   </main>
 </div>
