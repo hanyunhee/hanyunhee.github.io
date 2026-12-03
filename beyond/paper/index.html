@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Yunhee Han on reading on paper and writing by hand.">
-<title>On Paper | Yunhee Han</title>
+<title>By Hand | Yunhee Han</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
 /* VOICE everyday, a personal story told as a small book
@@ -122,7 +122,7 @@ const P=[
  {id:"reading",f:"b2-01-reading-book.jpg",en:"I have always been close to words. I love books of every kind, from philosophy, sociology, and management to novels and fiction. That is why I founded Shelfie, a platform for keeping track of what you read."},
  {id:"hobby",f:"b2-02-writing-hobby.jpg",en:"Writing is also my hobby. I love how it puts my thoughts in order."},
  {id:"shelf",f:"b2-03-lab-bookshelf.jpg",en:"My bookshelf in the lab, just as it is while I make this page. These days I am studying networks and sociology."},
- {id:"journal",f:"b2-04-journal-reading.jpg",en:"I also love reading journal reviews and reports. Even on topics I do not study myself, like AI, reading what others have found is so much fun."},
+ {id:"journal",f:"b2-04-journal-reading.jpg",en:"I also love reading journal reviews and reports. Even on topics I do not study myself, reading what others have found is so much fun."},
  {id:"notes",f:"b2-05-reading-notes.jpg",en:"When I read a book or an article, I write down what it says along with my own thoughts. I rarely go back to these notes. What I enjoy is the process itself, writing by hand, putting things in order, and finding research questions."},
  {id:"print",f:"b2-06-printed-papers.jpg",en:"In spring 2025 I took three paper seminars, so this is how many papers I had to read in a single week. I focus better on paper, so I always print. I even bought an iPad mini to save on printing, but I still prefer paper. At first I skipped the reference lists to save paper. Once I wrote my own papers, I saw how much they help, so now I print and read them too."},
  {id:"topic",f:"b2-07-papers-by-topic.jpg",en:"When papers pile up and I sort them into folders by topic, I feel so good. They are my assets, and over time they become my research map. Honestly, I am still not good at organizing. The literature is vast and sometimes overwhelming, so I keep working at it."},
@@ -131,10 +131,10 @@ const P=[
  {id:"drafts",f:"b2-10-handwritten-drafts.jpg",en:"For my applications this year, I wrote the first drafts of my Personal Statement and Statement of Purpose by hand, just as I always write the first drafts of my paper manuscripts myself."}
 ];
 const CH=[];
-const TITLE="On paper";
+const TITLE="By hand";
 const pages=[];
 const add=(id,ch,kind,html)=>pages.push({id,ch,kind,html});
-add("cover",null,"cover",`<div class="cover pg"><div class="rule"></div><h1>${TITLE}</h1><p class="sub">Reading, writing by hand, and thinking on my own</p><p class="by">Yunhee Han</p><p class="open">Click to open</p></div>`);
+add("cover",null,"cover",`<div class="cover pg"><div class="rule"></div><h1>${TITLE}</h1><p class="sub">Writing only I can write</p><p class="by">Yunhee Han</p><p class="open">Click to open</p></div>`);
 add("intro",null,"text",`<p class="kick">Before you read</p><p>I am a bit old style. I read on paper and write by hand.</p><p>Writing each word by hand makes me think harder, and it is how my writing becomes sincere and truly mine. It also heals me.</p><p>In the age of AI, I still want to think through, plan, and write my work on my own, even if it is a little clumsy.</p>`);
 const fig=p=>`<figure class="photo" style="margin:0"><button type="button" data-zoom="${p.id}" aria-label="Enlarge photo"><img src="../img/${p.f}" alt="" loading="lazy" draggable="false"></button><p class="cap">${esc(p.en)}</p></figure>`;
 P.forEach(p=>add("p-"+p.id,null,"photo",`<div class="photos n1">${fig(p)}</div>`));
