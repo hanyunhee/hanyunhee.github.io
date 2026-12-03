@@ -63,6 +63,18 @@ p{margin:0}
 #p-home{min-height:calc(100vh - 84px);justify-content:center;gap:20px;font-size:1.06rem}
 #p-home ul.work{gap:8px}
 #p-home .beyond{margin-top:18px;padding-top:18px;border-top:1px solid var(--rule);font-style:italic;color:var(--muted)}
+#p-home .beyond-go{display:inline-flex;align-items:center;gap:8px;vertical-align:middle;margin-left:4px;padding:4px 14px 4px 5px;border-radius:999px;background:var(--tint);color:var(--accent);font-style:normal;font-weight:600;text-decoration:none;transition:background .25s,color .25s}
+#p-home .bg-stack{display:inline-flex}
+#p-home .bg-stack img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:2px solid var(--bg);transition:margin .3s ease,transform .3s ease}
+#p-home .bg-stack img+img{margin-left:-12px}
+#p-home .bg-arrow{display:inline-block;transition:transform .3s ease;animation:bgNudge 2.4s ease-in-out infinite}
+#p-home .beyond-go:hover,#p-home .beyond-go:focus-visible{background:var(--accent);color:var(--bg)}
+#p-home .beyond-go:hover .bg-stack img+img,#p-home .beyond-go:focus-visible .bg-stack img+img{margin-left:3px}
+#p-home .beyond-go:hover .bg-stack img:nth-child(1){transform:rotate(-8deg)}
+#p-home .beyond-go:hover .bg-stack img:nth-child(3){transform:rotate(8deg)}
+#p-home .beyond-go:hover .bg-arrow{transform:translateX(4px);animation:none}
+@keyframes bgNudge{0%,70%,100%{transform:translateX(0)}80%{transform:translateX(4px)}90%{transform:translateX(0)}}
+@media (prefers-reduced-motion:reduce){#p-home .bg-arrow{animation:none}#p-home .bg-stack img{transition:none}}
 ul.work{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:4px}
 ul.work li::marker{color:var(--accent)}
 .statement{font-family:var(--ui);font-size:.92rem;font-weight:500;background:var(--tint);padding:9px 14px;border-radius:4px}
@@ -304,7 +316,7 @@ ul.work li::marker{color:var(--accent)}
       <p>I am now writing my master's thesis on what kinds of startup-like self-presentation attract investors, how much, and how.</p>
       <p class="statement">I am applying to PhD programs in Management for Fall 2027.</p>
       <p>I am advised by Prof. Sang-Joon Kim at Ewha Womans University, where I also earned my B.A. in Business Administration.</p>
-      <p class="beyond">If you want to know more about me outside of my research, please visit <a href="beyond/">here</a>.</p>
+      <p class="beyond">If you want to know more about me outside of my research, please visit <a class="beyond-go" href="beyond/"><span class="bg-stack" aria-hidden="true"><img src="beyond/img/thumb/shelfie-poetry-booth.jpg" alt=""><img src="beyond/img/thumb/pitching-standing.jpg" alt=""><img src="beyond/img/thumb/good-aom2026-badge.jpg" alt=""></span><span class="bg-word">here</span><span class="bg-arrow" aria-hidden="true">&rarr;</span></a></p>
     </section>
 
     <section class="col" id="p-research" hidden>

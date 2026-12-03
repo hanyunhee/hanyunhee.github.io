@@ -2,46 +2,201 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Yunhee Han outside of research.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Yunhee Han outside of research: from building startups to studying them.">
 <title>Beyond Research | Yunhee Han</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
 <style>
-:root{
-  --ewha:#00462A; --ewha-ink:#E9F1EC; --ewha-soft:#A9C7B6;
-  --bg:#F8FAF8; --fg:#16211B; --muted:#56675D; --rule:#D7E1DA; --tint:#EAF2ED; --accent:#00663D;
-  --display:"Cormorant Garamond", Garamond, Georgia, "Times New Roman", serif;
-  --body:"Source Serif 4", Georgia, "Times New Roman", serif;
-  --ui:"IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --ewha:#0C3A26;--ewha-ink:#E3EEE7;--ewha-soft:#8FB4A0;
-  --bg:#0F1612;--fg:#E3EAE5;--muted:#9AAEA2;--rule:#26332B;--tint:#17221C;--accent:#6FCB9B;color-scheme:dark}}
-:root[data-theme="dark"]{
-  --ewha:#0C3A26;--ewha-ink:#E3EEE7;--ewha-soft:#8FB4A0;
-  --bg:#0F1612;--fg:#E3EAE5;--muted:#9AAEA2;--rule:#26332B;--tint:#17221C;--accent:#6FCB9B;color-scheme:dark}
-*{box-sizing:border-box}
-html,body{margin:0;min-height:100%}
-body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6}
-a{color:var(--accent);text-underline-offset:3px;text-decoration-thickness:1px}
-header{background:var(--ewha);color:var(--ewha-ink);padding:40px 16px 32px}
-header .in,main{max-width:44rem;margin:0 auto}
-.back{font-family:var(--ui);font-size:.82rem;color:var(--ewha-soft);text-decoration:none}
-.back:hover{color:var(--ewha-ink)}
-h1{font-family:var(--display);font-weight:600;font-size:2.6rem;line-height:1.05;margin:14px 0 0}
-main{padding:40px 16px 64px;display:flex;flex-direction:column;gap:16px}
-p{margin:0}
+/* VOICE everyday, a personal story page on her academic homepage
+   IDEA a three chapter journey, from building startups to studying them, told mostly in photos
+   PICTURE photo reels per chapter, a clickable Shelfie path, a hard days / good days switch, a lightbox
+   COLOUR white ground, Ewha green accent, gold for Shelfie steps
+   TYPE Inter (clean gothic), IBM Plex Sans KR for Korean UI
+   LAYOUT sticky chapter bar, one reading column, reels run full width of the column */
+:root{color-scheme:light dark;--bg:light-dark(#FFFFFF,#0F1612);--ink:light-dark(#16211B,#E3EAE5);--muted:light-dark(#5E6B63,#9AAEA2);--rule:light-dark(#E3E8E4,#26332B);--tint:light-dark(#F1F5F2,#17221C);--accent:light-dark(#00663D,#6FCB9B);--gold:light-dark(#9A7B35,#D4B77A);--warm:light-dark(#B4553B,#F08A70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 "Inter",system-ui,sans-serif;margin:0;overflow-x:clip}
+.wrap{max-width:960px;margin:0 auto;padding-block:28px 80px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.ko{font-family:"IBM Plex Sans KR",system-ui,sans-serif}
+h1{font:700 clamp(34px,5.4vw,52px)/1.05 "Inter",sans-serif;letter-spacing:-.03em;margin:0}
+.sub{font:500 clamp(18px,2.4vw,22px)/1.35 "Inter",sans-serif;color:var(--accent);margin:10px 0 10px;letter-spacing:-.01em}
+.intro{font-size:17px;color:var(--muted);max-width:600px;margin:0}
+nav.ch{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);display:flex;gap:6px;padding:12px 0;margin:26px 0 8px;overflow-x:auto}
+nav.ch a{flex:none;font:500 14px "Inter",sans-serif;color:var(--muted);text-decoration:none;padding:7px 14px;border-radius:999px;border:1px solid var(--rule)}
+nav.ch a.on{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+section{padding-top:40px;scroll-margin-top:64px}
+.kick{font:600 13px "Inter",sans-serif;color:var(--accent);margin:0 0 4px}
+h2{font:700 30px/1.15 "Inter",sans-serif;letter-spacing:-.02em;margin:0 0 14px}
+.post{font-size:17px;line-height:1.75;max-width:640px}
+.post p{margin:0 0 12px}
+.post p.key{font-size:19px;line-height:1.65;font-weight:500;color:var(--ink);border-left:3px solid var(--accent);padding-left:16px;margin:18px 0}
+.reel{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 12px;margin:6px 0 14px;scrollbar-width:thin}
+.reel .tile{flex:0 0 230px;scroll-snap-align:start}
+.reel button.ph{position:relative;display:block;width:100%;border:0;padding:0;background:none;cursor:zoom-in;text-align:left;color:inherit;border-radius:12px;overflow:hidden}
+.reel .ov{position:absolute;inset:0;display:flex;align-items:flex-end;padding:14px;background:linear-gradient(to top,rgba(8,12,10,.88),rgba(8,12,10,.55) 60%,rgba(8,12,10,.25));color:#F2F5F3;font-size:13.5px;line-height:1.45;opacity:0;transition:opacity .25s}
+@media (hover:hover){.reel button.ph:hover .ov,.reel button.ph:focus-visible .ov{opacity:1}}
+.reel.dragging{cursor:grabbing;scroll-snap-type:none}
+.reel.dragging button.ph{cursor:grabbing}
+.reel img{width:100%;height:230px;object-fit:cover;display:block;background:var(--tint);transition:transform .35s;pointer-events:none;-webkit-user-drag:none}
+@media (hover:hover){.reel button.ph:hover img{transform:scale(1.04)}}
+.reel button.ph:focus-visible{outline:none}
+.reel .t{display:block;font-size:13.5px;color:var(--muted);margin-top:8px;line-height:1.4}
+.reel .t b{color:var(--gold);font-weight:600}
+.reel.on-step .tile{opacity:.55;transition:opacity .25s}
+.reel.on-step .tile.cur{opacity:1}
+.nav2{display:flex;align-items:center;gap:8px;font:13px "Inter",sans-serif;color:var(--muted)}
+.nav2 button{width:34px;height:34px;border-radius:50%;border:1px solid var(--rule);background:var(--bg);color:var(--ink);cursor:pointer;font-size:16px}
+.path{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 6px}
+.path button{font:600 14px "Inter",sans-serif;border:1px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer}
+.path button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+.path i{font-style:normal;color:var(--muted)}
+.hl{margin:4px 0 0;padding-left:20px;max-width:680px;font-size:15.5px}
+.hl li{margin:3px 0}
+h3.row{font:700 17px "Inter",sans-serif;margin:22px 0 2px}
+h3.row.hard{color:var(--warm)}
+h3.row.good{color:var(--accent)}
+.switch{display:inline-flex;border:1px solid var(--rule);border-radius:999px;padding:3px;margin:6px 0 4px}
+.switch button{font:600 14px "Inter",sans-serif;border:0;background:none;color:var(--muted);border-radius:999px;padding:7px 16px;cursor:pointer}
+.switch button[aria-pressed=true].hard{background:var(--warm);color:var(--bg)}
+.switch button[aria-pressed=true].good{background:var(--accent);color:var(--bg)}
+.lb{position:fixed;inset:0;z-index:20;background:rgba(10,14,12,.88);display:grid;grid-template-rows:1fr auto;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px))}
+.lb img{max-width:100%;max-height:72vh;margin:auto;display:block;border-radius:10px;object-fit:contain}
+.lb .cap{max-width:640px;margin:14px auto 0;color:#EEF2EF;font-size:16px;line-height:1.55;text-align:center}
+.lb .ctl{display:flex;justify-content:center;gap:12px;margin-top:12px}
+.lb .ctl button{font:500 14px "Inter",sans-serif;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;border-radius:999px;padding:7px 16px;cursor:pointer}
+@media(max-width:600px){.reel .tile{flex-basis:72%}.reel img{height:260px}}
+@media(prefers-reduced-motion:reduce){.reel img{transition:none}}
+.back{display:inline-block;font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;margin-bottom:26px}
+.back:hover{color:var(--accent)}
 </style>
 </head>
 <body>
-<header><div class="in">
+<div class="wrap">
   <a class="back" href="../">&larr; Yunhee Han</a>
-  <h1>Beyond Research</h1>
-</div></header>
-<main>
-  <p>This page is under construction. Please come back in a few days!</p>
-</main>
+
+  <h1>Beyond research</h1>
+  <p class="sub">From building startups to studying them</p>
+  <p class="intro">Before I studied startups, I built them. I loved planning, so I tried everything from startup competitions to founding my own venture. Those years gave me the questions I now study, and the people I met along the way still inspire my work. These are the moments that brought me to research.</p>
+
+  <nav class="ch" aria-label="Chapters">
+    <a href="#c1">Before founding</a><a href="#c2">Founding Shelfie</a><a href="#c3">Back to research</a>
+  </nav>
+
+  <section id="c1">
+    <p class="kick">Chapter 1</p>
+    <h2>Before founding</h2>
+    <div class="reel" data-g="before"></div>
+    <div class="post"><p>I studied business and loved planning, turning a rough idea into something people could use. So I entered startup competitions, pitched many ideas, and interned at a startup.</p></div>
+    <ul class="hl">
+      <li>Led EWHA META, a team that explored metaverse education in the U.S. and built a metaverse campus for Ewha</li>
+      <li>Built Yunheecorn, a VR device for cats, as a solo Challenge Semester project</li>
+      <li>Grand Prize, 2024 Women's Mini I-Corps (WI-CORPS)</li>
+      <li>Grand Prize, 2024 Ewha Campus Town Startup Exploration Competition</li>
+      <li>Excellence Prize, 2024 Korea Student Startup Week</li>
+      <li>Outstanding Team, 2024 Ewha Startup Hackathon</li>
+      <li>Climate Change Stopper Reward, 2024 Ewha HUAP Startup Sprint with Harvard students</li>
+      <li>Speaker for Korea's student founders, 2025 Asian Leadership Conference</li>
+      <li>Product manager intern at a startup</li>
+    </ul>
+  </section>
+
+  <section id="c2">
+    <p class="kick">Chapter 2</p>
+    <h2>Founding Shelfie</h2>
+    <div class="post"><p>Then I wanted to see whether people would actually buy and use what I made. So my friends and I founded Shelfie and changed it again and again based on what we heard.</p></div>
+    <div class="path" role="group" aria-label="Shelfie versions"></div>
+    <div class="reel on-step" data-g="shelfie"></div>
+  </section>
+
+  <section id="c3">
+    <p class="kick">Chapter 3</p>
+    <h2>Back to research</h2>
+    <div class="post">
+      <p>Building Shelfie was the most fun I have ever had, and it kept giving me questions. I handed it to my cofounders, whom I trust completely, and came back to school.</p>
+      <p>Then came my hardest moment. At a JMS workshop, reviewers told me my research setting did not fit my argument. I had heard similar comments before and had worked hard to address them, so I began to question whether I had made any real progress.</p>
+      <p class="key">Nevertheless, I persisted. This question came from my own experience, and I wanted to be the one to see it through. I examined my research setting more closely and approached the study from a different perspective. When I presented the revised study at the AoM Annual Meeting, the feedback built on the progress I had made, and I came to understand that criticism strengthens research rather than undermining it.</p>
+      <p>Since then, I have made a deliberate effort to present my work at more conferences. I learned to separate feedback on my work from judgments about myself, met professors whose work I had cited, and won a best paper award along the way.</p>
+    </div>
+    <h3 class="row hard">The hard days</h3>
+    <div class="reel" data-g="hard"></div>
+    <h3 class="row good">How I got through</h3>
+    <div class="reel" data-g="good"></div>
+  </section>
+</div>
+
+<div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-label="Photo">
+  <img id="lbimg" alt="">
+  <div>
+    <p class="cap" id="lbcap"></p>
+    <div class="ctl"><button type="button" id="lbprev">← Prev</button><button type="button" id="lbclose">Close</button><button type="button" id="lbnext">Next →</button></div>
+  </div>
+</div>
+
+<script>
+{
+const P=[
+ {id:"metaverse",g:"before",f:"ewha-meta-metaverse-campus.jpg",s:"EWHA META",en:"Online classes during COVID felt inconvenient, so I gathered a team of four to rebuild our campus as a metaverse. We visited Meta, Gather, Stanford, and Berkeley in the U.S., then built Ewha's metaverse campus. Our video about it won an award."},
+ {id:"vr",g:"before",f:"yunheecorn-vr-for-cats.jpg",s:"Yunheecorn",en:"VR for cats, my solo Challenge Semester project. I interviewed 30 cat owners, taught myself 3D modeling, printed the device, and planned its VR programs. It was selected as an outstanding case."},
+ {id:"pitch-2",g:"before",f:"pitching-standing.jpg",s:"Pitching",en:"I was nervous at first. Thinking about what the audience would want to know made my pitches better each time."},
+ {id:"pitch-1",g:"before",f:"pitching-matching-phase.jpg",s:"Pitching",en:"Pitching an idea we developed with a neuroscience lab. Before each pitch we met potential customers and interviewed them."},
+ {id:"award-grand",g:"before",f:"award-2024-startup-exploration-grand-prize.jpg",s:"Awards",en:"One of the awards I received, for ideas before Shelfie and for Shelfie itself."},
+ {id:"alc-panel",g:"before",f:"gssc-alc-2025-panel.jpg",s:"2025 Asian Leadership Conference",en:"I spoke for Korea's student founders about our startup scene, in English, streamed live."},
+ {id:"cert-yale",g:"before",f:"cert-yale-nus-ewha-workshop-2024.jpg",s:"Workshops",en:"Workshops and seminars, some of them international, where I made friends from many countries."},
+ {id:"dal-shake",g:"before",f:"dal-protein-shake.jpg",s:"Internship",en:"As a PM intern at a startup, I worked on this protein shake from the first plan to sales and customer service. Many late nights, and I enjoyed them."},
+ {id:"s-perfume",g:"shelfie",step:"Perfume",f:"shelfie-before-pivot-perfume-PER.jpg",en:"It began with three business classmates who all loved perfume. We planned a perfume subscription service, entered competitions, and sketched prototypes like this one."},
+ {id:"s-poetry-booth",g:"shelfie",step:"Poetry books",f:"shelfie-poetry-booth.jpg",en:"Then we moved to books, the thing I love most. To hear what readers wanted, we sold blind poetry books at flea markets and small shops. You choose one without knowing which poems are inside."},
+ {id:"s-poetry-sign",g:"shelfie",step:"Poetry books",f:"shelfie-random-poetry-book-sign.jpg",en:"Every copy sold out. I was so happy."},
+ {id:"s-keyring",g:"shelfie",step:"NFC keyring",f:"shelfie-nfc-keyring-how-to-use.jpg",en:"Tap it with your phone and a new book and a passage from it appear every day. Book lovers loved it, and it sold well."},
+ {id:"s-app",g:"shelfie",step:"App",f:"shelfie-app-what-is-shelfie.jpg",en:"Shelfie combines Shelf and Selfie. Save the sentences that stay with you, fill an online bookshelf, and share what you read."},
+ {id:"s-launch",g:"shelfie",step:"Launch",f:"shelfie-launch-reading-is-the-new-flex.jpg",en:"Reading is the new flex. Shelfie received generous support from our school and government programs."},
+ {id:"hard-aom",g:"hard",f:"hard-aom-submission.jpg",s:"My first paper",en:"In my first semester as a master's student, I wrote my first research paper and submitted it to AoM. It was also my first time editing a paper, and it was so hard."},
+ {id:"hard-hair",g:"hard",f:"hard-hair.jpg",s:"Submitting to AoM",en:"It was my own manuscript, so I did everything from start to finish. Getting it submitted was really hard, and I cried."},
+ {id:"hard-floor",g:"hard",f:"hard-floor.jpg",s:"After the JMS workshop",en:"After the JMS workshop, I moved into the campus dorm to keep working on the paper. It was the hardest time of my life, and I cried a lot."},
+ {id:"good-aom",g:"good",f:"good-aom2026-badge.jpg",s:"AoM 2026",en:"I went to the AoM Annual Meeting in Philadelphia for the PDW sessions! I met so many professors, and it is one of the best things I have ever done."},
+ {id:"good-burt",g:"good",f:"good-burt-signature.jpg",s:"Structural Holes",en:"I love network research and have read Burt and Granovetter for years. When Ron Burt came, I joined all of his sessions and he signed my copy of Structural Holes. I also got to take a photo with Martin Kilduff."},
+ {id:"good-talk",g:"good",f:"good-made-at-gate-talk.jpg",s:"Made at the Gate",en:"Presenting Made at the Gate at a conference."},
+ {id:"good-namecard",g:"good",f:"good-kasba-namecard.jpg",s:"KASBA 2026",en:"At the 2026 KASBA Fall Conference."},
+ {id:"good-group",g:"good",f:"good-kasba-group.jpg",s:"Award ceremony",en:"With the other award winners at the same ceremony."},
+ {id:"good-award",g:"good",f:"good-kasba-award.jpg",s:"Best Paper Award",en:"Receiving the Best Paper Award (1st Place) in the graduate student paper competition at the 2026 KASBA Fall Conference."}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const groups={};
+document.querySelectorAll(".reel").forEach(r=>{const g=r.dataset.g;groups[g]=P.filter(p=>p.g===g);
+  r.innerHTML=groups[g].map((p,i)=>`<div class="tile" data-i="${i}"><button type="button" class="ph" data-i="${i}"><img src="img/${p.f}" alt="${esc(p.s||p.step)}" loading="lazy" draggable="false"><span class="ov">${esc(p.en)}</span></button><span class="t">${p.step?`<b>${esc(p.step)}</b>`:esc(p.s)}</span></div>`).join("");
+  r.addEventListener("click",e=>{if(r._moved){r._moved=false;return;}const b=e.target.closest("button.ph");if(b)openLb(g,+b.dataset.i);});
+  // mouse drag to scroll
+  let down=false,x0=0,l0=0;
+  r.addEventListener("pointerdown",e=>{if(e.pointerType!=="mouse")return;down=true;r._moved=false;x0=e.clientX;l0=r.scrollLeft;});
+  addEventListener("pointermove",e=>{if(!down)return;const dx=e.clientX-x0;if(Math.abs(dx)>5){r._moved=true;r.classList.add("dragging");}if(r._moved)r.scrollLeft=l0-dx;});
+  addEventListener("pointerup",()=>{if(!down)return;down=false;r.classList.remove("dragging");});
+});
+// Shelfie path
+const steps=[...new Set(groups.shelfie.map(p=>p.step))];const path=document.querySelector(".path");const sreel=document.querySelector('.reel[data-g="shelfie"]');
+path.innerHTML=steps.map((s,i)=>`${i?"<i>→</i>":""}<button type="button" data-s="${esc(s)}" aria-pressed="${i===0}">${esc(s)}</button>`).join("");
+function setStep(s,scroll){path.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.s===s));
+  let first=null;sreel.querySelectorAll(".tile").forEach(b=>{const p=groups.shelfie[+b.dataset.i];const on=p.step===s;b.classList.toggle("cur",on);if(on&&!first)first=b;});
+  if(scroll&&first)sreel.scrollTo({left:first.offsetLeft-sreel.offsetLeft,behavior:"smooth"});}
+let lock=0;path.addEventListener("click",e=>{const b=e.target.closest("button");if(b){lock=Date.now()+1200;setStep(b.dataset.s,true);}});
+setStep(steps[0],false);
+sreel.addEventListener("scroll",()=>{clearTimeout(sreel._t);sreel._t=setTimeout(()=>{if(Date.now()<lock)return;const x=sreel.scrollLeft+40;let best=null;sreel.querySelectorAll(".tile").forEach(b=>{if(b.offsetLeft-sreel.offsetLeft<=x)best=b;});if(best)setStep(groups.shelfie[+best.dataset.i].step,false);},120);});
+// chapter nav highlight
+const links=[...document.querySelectorAll("nav.ch a")];
+const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+en.target.id));});},{rootMargin:"-40% 0px -55% 0px"});
+document.querySelectorAll("section").forEach(s=>io.observe(s));
+links.forEach(a=>a.addEventListener("click",e=>{e.preventDefault();document.querySelector(a.getAttribute("href")).scrollIntoView({behavior:"smooth"});}));
+// lightbox
+const lb=document.getElementById("lb"),lbimg=document.getElementById("lbimg"),lbcap=document.getElementById("lbcap");
+let cg=null,ci=0;
+function show(){const p=groups[cg][ci];lbimg.src="img/"+p.f;lbimg.alt=p.s||p.step||"";lbcap.textContent=p.en;}
+function openLb(g,i){cg=g;ci=i;show();lb.hidden=false;document.getElementById("lbnext").focus();}
+function step(d){const n=groups[cg].length;ci=(ci+d+n)%n;show();}
+document.getElementById("lbprev").onclick=()=>step(-1);document.getElementById("lbnext").onclick=()=>step(1);
+document.getElementById("lbclose").onclick=()=>{lb.hidden=true;};
+lb.addEventListener("click",e=>{if(e.target===lb)lb.hidden=true;});
+addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key==="ArrowRight")step(1);else if(e.key==="ArrowLeft")step(-1);else if(e.key==="Escape")lb.hidden=true;});
+}
+</script>
 </body>
 </html>
