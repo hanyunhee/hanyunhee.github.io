@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Yunhee Han on reading on paper and writing by hand.">
+<title>On Paper | Yunhee Han</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE everyday, a personal story told as a small book
+   IDEA the startup journey is a book you open and read page by page
+   PICTURE Ewha green hard cover, cream paper pages, photo on one page and words on the next
+   TYPE Inter (gothic) everywhere, IBM Plex Sans KR for Korean draft UI */
+:root{color-scheme:light dark;--bg:light-dark(#F4F6F4,#0F1612);--ink:light-dark(#16211B,#E3EAE5);--muted:light-dark(#5E6B63,#9AAEA2);--rule:light-dark(#DCE3DE,#26332B);--accent:light-dark(#00663D,#6FCB9B);
+  --paper:#FBF8F1;--pink:#16211B;--pmuted:#6B746E;--prule:#E6E0D2;--cover:#00462A;--cover2:#0A5A38;--gold:#D8BE82;--pacc:#00663D;--warm:#A8503A}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Inter",system-ui,sans-serif;overflow-x:clip}
+.ko{font-family:"IBM Plex Sans KR",system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:22px max(4vw,16px) 70px}
+.back{display:inline-block;font-size:14px;font-weight:500;color:var(--muted);text-decoration:none;margin-bottom:10px}
+
+.stage{--ph:min(calc(100svh - 150px),calc((100vw - 64px)/1.46),860px);--pw:calc(var(--ph)*.72);display:flex;justify-content:center;padding:10px 0 6px}
+.wide{width:100vw;margin-left:calc(50% - 50vw);overflow-x:clip}
+.book{position:relative;width:calc(var(--pw)*2);height:var(--ph);transition:transform .7s cubic-bezier(.3,.7,.3,1)}
+.book.closed{transform:translateX(calc(var(--pw)*-.5))}
+.book.ended{transform:translateX(calc(var(--pw)*.5))}
+.leaf{position:absolute;top:0;left:50%;width:50%;height:100%;transform-style:preserve-3d;transform-origin:left center;transform:perspective(2400px) rotateY(0deg);transition:transform .9s cubic-bezier(.35,.6,.25,1);cursor:pointer}
+.leaf.flipped{transform:perspective(2400px) rotateY(-180deg)}
+@media(hover:hover){.book:not(.busy) .leaf.top:not(.flipped):hover{transform:perspective(2400px) rotateY(-7deg)}.book:not(.busy) .leaf.top.flipped:hover{transform:perspective(2400px) rotateY(-173deg)}}
+.edge{position:absolute;top:3px;bottom:3px;width:0;background:repeating-linear-gradient(90deg,#E9E2D2 0 1px,#FBF8F1 1px 2px);border-radius:2px;box-shadow:0 3px 8px rgba(0,0,0,.12);transition:width .6s}
+.edge.r{left:calc(50% + 3px)}.edge.l{right:calc(50% + 3px)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:var(--paper);color:var(--pink)}
+.face.bk{transform:rotateY(180deg)}
+.face.front{border-radius:2px 6px 6px 2px;box-shadow:inset 18px 0 22px -18px rgba(60,45,20,.35),2px 3px 10px rgba(0,0,0,.12)}
+.face.bk{border-radius:6px 2px 2px 6px;box-shadow:inset -18px 0 22px -18px rgba(60,45,20,.35),-2px 3px 10px rgba(0,0,0,.12)}
+.leaf.moving .face::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.10),transparent 60%);pointer-events:none}
+
+.book.single{width:var(--pw)}
+.book.single.closed,.book.single.ended{transform:none}
+.sp{position:absolute;inset:0;transform-origin:left center;transition:transform .7s cubic-bezier(.35,.6,.25,1),opacity .7s;cursor:pointer}
+.sp .face{border-radius:2px 6px 6px 2px;box-shadow:inset 14px 0 18px -16px rgba(60,45,20,.35),2px 3px 10px rgba(0,0,0,.12)}
+.sp{transform:perspective(1800px) rotateY(0deg)}
+.sp.gone{transform:perspective(1800px) rotateY(-95deg);opacity:0;pointer-events:none}
+
+.pg{position:absolute;inset:0;display:flex;flex-direction:column;padding:calc(var(--ph)*.055) calc(var(--pw)*.09) calc(var(--ph)*.045)}
+.run{display:flex;justify-content:space-between;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--pmuted);margin-bottom:14px;min-height:1em}
+.num{margin-top:auto;padding-top:10px;text-align:center;font-size:11px;color:var(--pmuted)}
+.pg.mid{justify-content:center}
+.pg .cno{font-size:clamp(56px,calc(var(--ph)*.16),120px);font-weight:700;line-height:1;color:var(--gold);margin:0 0 10px;letter-spacing:-.04em}
+.pg .kick{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--pacc);margin:0 0 8px}
+.pg p{font-size:clamp(12.5px,calc(var(--ph)*.024),15px);line-height:1.62;margin:0 0 .8em}
+.pg p.key{border-left:3px solid var(--pacc);padding-left:12px;font-weight:500}
+.pg ul{margin:4px 0 0;padding:0;list-style:none;font-size:clamp(10.5px,calc(var(--ph)*.02),14px);line-height:1.4}
+.pg li{padding:calc(var(--ph)*.007) 0;border-bottom:1px solid var(--prule)}
+.photos{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:calc(var(--ph)*.02)}
+.photo{flex:1 1 0;min-height:0;display:flex;flex-direction:column}
+.photo button{all:unset;flex:1 1 0;min-height:0;cursor:zoom-in;display:flex;align-items:center;justify-content:center}
+.photo img{max-width:100%;max-height:100%;min-height:0;object-fit:contain;display:block;background:#fff;padding:6px;box-shadow:0 2px 8px rgba(60,45,20,.22);transition:transform .3s}
+.photo:nth-child(odd) img{transform:rotate(-1.2deg)}.photo:nth-child(even) img{transform:rotate(1deg)}
+.photo button:hover img{transform:rotate(0) scale(1.02)}
+.photo .lab{font-size:13px;font-weight:600;margin:10px 0 2px}
+.photos.n3 .photo .cap,.photos.n2 .photo .cap{font-size:clamp(11.5px,calc(var(--ph)*.019),13.5px)}
+.photo .cap{font-size:clamp(12px,calc(var(--ph)*.022),14px);line-height:1.55;margin:0;color:#3C463F}
+.chap,.divider{justify-content:center}
+.pg .big{font-size:clamp(28px,calc(var(--ph)*.07),44px);font-weight:700;line-height:1.1;margin:0 0 18px!important;letter-spacing:-.015em}
+.divider .big{color:var(--pacc)}
+.divider.hard .big,.divider.hard .kick{color:var(--warm)}
+.toc a{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--prule);color:var(--pink);text-decoration:none;font-size:clamp(14px,calc(var(--ph)*.027),17px)}
+.toc a:hover{color:var(--pacc)}
+.toc a span:last-child{color:var(--pmuted)}
+.steps{display:flex;flex-wrap:wrap;gap:4px 6px;font-size:11px;color:var(--pmuted);margin:0 0 10px}
+.steps b{color:var(--pacc)}
+
+.cover{background:linear-gradient(135deg,var(--cover2),var(--cover));color:#F3EEDF;padding:calc(var(--ph)*.1) calc(var(--pw)*.12)}
+.cover .rule{width:46px;height:2px;background:var(--gold);margin:0 0 22px}
+.cover h1{font-size:clamp(30px,calc(var(--ph)*.075),48px);line-height:1.05;margin:0 0 14px;letter-spacing:-.02em;color:#FBF6E8}
+.cover .sub{color:var(--gold);font-size:clamp(14px,calc(var(--ph)*.027),17px);margin:0}
+.cover .by{margin-top:auto;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#D9E3DC}
+.cover .open{font-size:12px;color:#BFD3C6;margin:8px 0 0}
+.face.cvf{box-shadow:inset 8px 0 10px -6px rgba(0,0,0,.4),3px 5px 16px rgba(0,0,0,.25)}
+.backcover{background:linear-gradient(225deg,var(--cover2),var(--cover));color:#F3EEDF;justify-content:center;align-items:center;text-align:center}
+.backcover p{color:#D9E3DC;font-size:15px;margin:0 0 16px}
+.backcover a{color:var(--gold);font-weight:600}
+
+.ctl{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;margin:8px 0 0;font-size:13px;color:var(--muted)}
+.ctl button{font:500 13px "Inter",sans-serif;border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:999px;padding:5px 12px;cursor:pointer}
+.ctl button:disabled{opacity:.35;cursor:default}
+.chs{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;font-size:13px}
+.chs button{all:unset;cursor:pointer;color:var(--muted);padding:2px 0;border-bottom:1px solid transparent}
+.chs button[aria-current=true]{color:var(--accent);border-color:var(--accent)}
+.hint{text-align:center;font-size:12.5px;color:var(--muted);margin-top:4px}
+
+
+.lb{position:fixed;inset:0;background:rgba(10,14,12,.9);display:grid;place-items:center;padding:20px;z-index:50;cursor:zoom-out}
+.lb img{max-width:min(1100px,94vw);max-height:84vh;object-fit:contain;border-radius:4px;display:block;margin:0 auto}
+.lb p{color:#EEF2EF;max-width:680px;text-align:center;font-size:15px;margin:12px auto 0}
+
+@media(max-width:760px){.stage{--ph:min(calc(100svh - 170px),calc((100vw - 32px)/.72));padding-top:6px}}
+@media(prefers-reduced-motion:reduce){.leaf,.sp,.book{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <a class="back" href="../">&larr; Back to the bookshelf</a>
+
+  <div class="stage wide"><div class="book closed" id="book"></div></div>
+  <p class="hint" id="hint">Click the cover to open the book</p>
+  <div class="ctl"><button type="button" id="prev" aria-label="Previous page">&larr; Prev</button><span id="where" aria-live="polite">Cover</span><button type="button" id="next" aria-label="Next page">Next &rarr;</button><span class="chs" id="chs"></span></div>
+
+</div>
+
+<div class="lb" id="lb" hidden><div><img id="lbimg" alt=""><p id="lbcap"></p></div></div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const P=[
+ {id:"reading",f:"b2-01-reading-book.jpg",en:"I have always been close to words. I love books of every kind, from philosophy, sociology, and management to novels and fiction. That is why I founded Shelfie, a platform for keeping track of what you read."},
+ {id:"hobby",f:"b2-02-writing-hobby.jpg",en:"Writing is also my hobby. I love how it puts my thoughts in order."},
+ {id:"shelf",f:"b2-03-lab-bookshelf.jpg",en:"My bookshelf in the lab, just as it is while I make this page. These days I am studying networks and sociology."},
+ {id:"journal",f:"b2-04-journal-reading.jpg",en:"I also love reading journal reviews and reports. Even on topics I do not study myself, like AI, reading what others have found is so much fun."},
+ {id:"notes",f:"b2-05-reading-notes.jpg",en:"When I read a book or an article, I write down what it says along with my own thoughts. I rarely go back to these notes. What I enjoy is the process itself, writing by hand, putting things in order, and finding research questions."},
+ {id:"print",f:"b2-06-printed-papers.jpg",en:"In spring 2025 I took three paper seminars, so this is how many papers I had to read in a single week. I focus better on paper, so I always print. I even bought an iPad mini to save on printing, but I still prefer paper. At first I skipped the reference lists to save paper. Once I wrote my own papers, I saw how much they help, so now I print and read them too."},
+ {id:"topic",f:"b2-07-papers-by-topic.jpg",en:"When papers pile up and I sort them into folders by topic, I feel so good. They are my assets, and over time they become my research map. Honestly, I am still not good at organizing. The literature is vast and sometimes overwhelming, so I keep working at it."},
+ {id:"desk",f:"b2-08-my-desk.jpg",en:"My messy desk. The mess proves none of this is staged. Still, it is my favorite place."},
+ {id:"summary",f:"b2-09-paper-summary.jpg",en:"This is how I summarize a paper after reading it. As I write, my thoughts sort themselves into categories, and ideas that once felt scattered come together like pieces of a puzzle. What I write by hand also stays with me longer."},
+ {id:"drafts",f:"b2-10-handwritten-drafts.jpg",en:"For my applications this year, I wrote the first drafts of my Personal Statement and Statement of Purpose by hand, just as I always write the first drafts of my paper manuscripts myself."}
+];
+const CH=[];
+const TITLE="On paper";
+const pages=[];
+const add=(id,ch,kind,html)=>pages.push({id,ch,kind,html});
+add("cover",null,"cover",`<div class="cover pg"><div class="rule"></div><h1>${TITLE}</h1><p class="sub">Reading, writing by hand, and thinking on my own</p><p class="by">Yunhee Han</p><p class="open">Click to open</p></div>`);
+add("intro",null,"text",`<p class="kick">Before you read</p><p>I am a bit old style. I read on paper and write by hand.</p><p>Writing each word by hand makes me think harder, and it is how my writing becomes sincere and truly mine. It also heals me.</p><p>In the age of AI, I still want to think through, plan, and write my work on my own, even if it is a little clumsy.</p>`);
+const fig=p=>`<figure class="photo" style="margin:0"><button type="button" data-zoom="${p.id}" aria-label="Enlarge photo"><img src="../img/${p.f}" alt="" loading="lazy" draggable="false"></button><p class="cap">${esc(p.en)}</p></figure>`;
+P.forEach(p=>add("p-"+p.id,null,"photo",`<div class="photos n1">${fig(p)}</div>`));
+add("end",null,"text",`<p class="key">Reading on paper and writing by hand is how I think. It is slow, but it keeps my work honest and my own.</p>`);
+if(pages.length%2===0)add("blank",null,"blank","");
+add("backcover",null,"backcover",`<div class="backcover pg"><p>Thank you for reading.</p><a href="../">Back to the bookshelf</a></div>`);
+let n=0;pages.forEach((pg,i)=>{if(i>0&&pg.kind!=="backcover"){n++;pg.no=n;}});
+const pno={};CH.forEach(c=>{pno[c.id]=pages.find(p=>p.id===c.id).no;});
+
+function inner(pg){
+  if(pg.kind==="cover"||pg.kind==="backcover")return pg.html;
+  if(pg.kind==="blank")return `<div class="pg"></div>`;
+  const chT=TITLE;
+  const cls=pg.kind==="chap"?"chap":pg.kind.startsWith("divider")?pg.kind:pg.kind==="text"||pg.kind==="toc"?"mid":"";
+  const body=pg.html.replace(/<span data-pno="(\w+)"><\/span>/g,(m,id)=>`<span>${pno[id]}</span>`);
+  return `<div class="pg ${cls}"><div class="run"><span>${pg.kind==="chap"?"":esc(chT)}</span></div>${body}<div class="num">${pg.no}</div></div>`;
+}
+const faceCls=pg=>pg.kind==="cover"||pg.kind==="backcover"?" cvf":"";
+
+const book=document.getElementById("book");
+const mq=matchMedia("(max-width:760px)");
+let single=mq.matches,pi=0,leaves=[],spEls=[],busy=false;
+// spread mode: c = number of flipped leaves. single mode: pi = page index.
+let c=0;
+
+function build(){
+  book.innerHTML="";leaves=[];spEls=[];
+  book.classList.toggle("single",single);
+  if(single){
+    pages.forEach((pg,i)=>{const d=document.createElement("div");d.className="sp";d.style.zIndex=pages.length-i;d.innerHTML=`<div class="face front${faceCls(pg)}">${inner(pg)}</div>`;book.appendChild(d);spEls.push(d);});
+  }else{
+    for(let i=0;i<pages.length/2;i++){const a=pages[2*i],b=pages[2*i+1];const d=document.createElement("div");d.className="leaf";
+      d.innerHTML=`<div class="face front${faceCls(a)}">${inner(a)}</div><div class="face bk${faceCls(b)}">${inner(b)}</div>`;book.appendChild(d);leaves.push(d);}
+  }
+  render(true);
+}
+function edges(){if(single)return;const L=leaves.length;let l=book.querySelector(".edge.l"),r=book.querySelector(".edge.r");if(!l){l=document.createElement("div");l.className="edge l";r=document.createElement("div");r.className="edge r";book.prepend(l,r);}
+  const w=x=>Math.min(12,x*.8)+"px";l.style.width=c>1?w(c-1):"0";r.style.width=c<L-1?w(L-1-c):"0";
+  leaves.forEach((el,i)=>el.classList.toggle("top",i===c||i===c-1));}
+function render(instant){
+  const set=(el,fn)=>{if(instant)el.style.transition="none";fn();if(instant){el.offsetHeight;el.style.transition="";}};
+  if(single){spEls.forEach((el,i)=>set(el,()=>el.classList.toggle("gone",i<pi)));}
+  else{const L=leaves.length;leaves.forEach((el,i)=>set(el,()=>{const f=i<c;el.classList.toggle("flipped",f);el.style.zIndex=f?i+1:L-i;}));
+    set(book,()=>{book.classList.toggle("closed",c===0);book.classList.toggle("ended",c===L);});edges();}
+  ui();
+}
+function visible(){
+  if(single)return [pages[pi]];
+  const out=[];if(c>0)out.push(pages[2*c-1]);if(c<leaves.length)out.push(pages[2*c]);return out;
+}
+function pos(){return single?pi:c}
+function maxPos(){return single?pages.length-1:leaves.length}
+function ui(){
+  const v=visible(),first=v[0];
+  document.getElementById("where").textContent=first.kind==="cover"?"Cover":first.kind==="backcover"?"The end":v.filter(p=>p.no).map(p=>p.no).join(" and ");
+  document.getElementById("prev").disabled=pos()===0;
+  document.getElementById("next").disabled=pos()===maxPos();
+  document.getElementById("hint").hidden=first.kind!=="cover";
+  const ch=(v.find(p=>p.ch)||{}).ch;
+  document.querySelectorAll("#chs button").forEach(b=>b.setAttribute("aria-current",b.dataset.go===ch));
+}
+function flipOne(d){
+  const L=leaves.length,t=c+d;if(t<0||t>L)return false;
+  const el=leaves[d>0?c:c-1];el.style.zIndex=L+5;el.classList.add("moving");el.classList.toggle("flipped",d>0);
+  c=t;book.classList.toggle("closed",c===0);book.classList.toggle("ended",c===L);
+  setTimeout(()=>el.classList.remove("moving"),900);
+  return true;
+}
+function go(d){
+  if(single){const t=pi+d;if(t<0||t>=pages.length)return;pi=t;render();return;}
+  if(busy)return;if(!flipOne(d))return;busy=true;book.classList.add("busy");ui();edges();setTimeout(()=>{busy=false;book.classList.remove("busy");render();},560);
+}
+function jumpTo(id){
+  const idx=pages.findIndex(p=>p.id===id);if(idx<0)return;
+  if(single){pi=idx;render();return;}
+  const t=Math.floor((idx+1)/2);if(t===c||busy)return;busy=true;
+  book.classList.add("busy");const step=()=>{flipOne(t>c?1:-1);ui();edges();if(c!==t)setTimeout(step,120);else setTimeout(()=>{busy=false;book.classList.remove("busy");render();},900);};
+  step();
+}
+
+book.addEventListener("click",e=>{
+  const z=e.target.closest("[data-zoom]");if(z){openLb(z.dataset.zoom);return;}
+  const g=e.target.closest("[data-go]");if(g){e.preventDefault();jumpTo(g.dataset.go);return;}
+  if(e.target.closest(".backcover a"))return;
+  if(single){const r=book.getBoundingClientRect();go(e.clientX<r.left+r.width*.3?-1:1);return;}
+  const leaf=e.target.closest(".leaf");if(!leaf)return;
+  go(leaf.classList.contains("flipped")?-1:1);
+});
+let tx=null,ty=0;
+book.addEventListener("touchstart",e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY;},{passive:true});
+book.addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(dx)>40&&Math.abs(dx)>Math.abs(dy)){e.preventDefault();go(dx<0?1:-1);}});
+document.getElementById("prev").onclick=()=>go(-1);
+document.getElementById("next").onclick=()=>go(1);
+const chs=document.getElementById("chs");
+chs.innerHTML=CH.map(x=>`<button type="button" data-go="${x.id}">${x.t}</button>`).join("");
+chs.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)jumpTo(b.dataset.go);});
+addEventListener("keydown",e=>{if(e.target.tagName==="TEXTAREA")return;if(!lb.hidden){if(e.key==="Escape")lb.hidden=true;return;}if(e.key==="ArrowRight")go(1);else if(e.key==="ArrowLeft")go(-1);});
+mq.addEventListener("change",()=>{const v=visible();const keep=pages.indexOf(v[v.length-1]);single=mq.matches;if(single)pi=keep;else c=Math.floor((keep+1)/2);build();});
+
+const lb=document.getElementById("lb"),lbimg=document.getElementById("lbimg"),lbcap=document.getElementById("lbcap");
+function openLb(id){const p=P.find(x=>x.id===id);lbimg.src="../img/"+p.f;lbimg.alt="";lbcap.textContent=p.en;lb.hidden=false;}
+lb.onclick=()=>{lb.hidden=true;};
+
+build();
+
+}
+</script>
+</body>
+</html>

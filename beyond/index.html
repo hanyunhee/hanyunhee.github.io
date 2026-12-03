@@ -121,11 +121,11 @@ h3.row.good{color:var(--accent)}
         <span class="cv"><b>From building startups to studying them</b><span>Before founding, Shelfie, and back to research</span><small>Yunhee Han</small></span>
         <span class="tag">Click to open</span>
       </button>
-      <div class="bk two soon" aria-label="Second book, coming soon">
+      <button type="button" class="bk two" id="book2" aria-label="Open the book On paper">
         <span class="pages"></span>
-        <span class="cv"><b>Paper and handwriting</b><small>Yunhee Han</small></span>
-        <span class="tag">Coming soon</span>
-      </div>
+        <span class="cv"><b>On paper</b><span>Reading, writing by hand, and thinking on my own</span><small>Yunhee Han</small></span>
+        <span class="tag">Click to open</span>
+      </button>
     </div>
   </div>
 
@@ -313,6 +313,9 @@ function openStory(animate){
   if(animate&&!matchMedia("(prefers-reduced-motion:reduce)").matches){b1.classList.add("opening");setTimeout(show,750);}else show();
 }
 b1.addEventListener("click",()=>openStory(true));
+const b2=document.getElementById("book2");
+b2.addEventListener("click",()=>{if(matchMedia("(prefers-reduced-motion:reduce)").matches){location.href="paper/";return;}b2.classList.add("opening");setTimeout(()=>{location.href="paper/";},700);});
+addEventListener("pageshow",()=>b2.classList.remove("opening"));
 document.getElementById("toshelf").addEventListener("click",()=>{story.hidden=true;shelfview.hidden=false;history.replaceState(null,"",location.pathname);scrollTo({top:0});});
 if(location.hash==="#startup"||/^#c[123]$/.test(location.hash))openStory(false);
 }
