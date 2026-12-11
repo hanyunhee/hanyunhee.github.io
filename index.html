@@ -546,7 +546,7 @@ document.getElementById('copy').addEventListener('click',function(){
     {id:"P3",g:"s3",mine:1,x:705,y:L.s3,r:13,l:"When Big Firms",l2:"Stumble",t:"When Big Firms Stumble, Startups Pay",c:"Han & Kim · Crunchbase, 51,738 U.S. startups",d:"Joining a popular category brings legitimacy spillover, <em>and stigma spillover too</em>.",k:"My paper · Q3 Joining a popular category"},
 
     {id:"T",g:"mine",q:1,x:845,y:L.s2,r:11,l:"Unintended outcomes",t:"When and why do practices adopted to enact an identity produce unintended outcomes?",c:"What ties my papers together",d:"",k:"The question that ties them together"},
-    {id:"TH",g:"mine",q:1,pk:1,x:845,y:L.s3+40,r:10,l:"Now: master's thesis",t:"How Much Buzz Is Too Much? Technology Keywords in Startup Self-Descriptions and Investor Funding",c:"Master's thesis, in progress",d:"",k:"Now"},
+    {id:"TH",g:"mine",q:1,pk:1,mine:1,x:845,y:L.s3+40,r:13,l:"Now: master's thesis",t:"How Much Buzz Is Too Much? Technology Keywords in Startup Self-Descriptions and Investor Funding",c:"Master's thesis, in progress",d:"",k:"Now"},
     {id:"NX",g:"mine",q:1,x:845,y:L.s1-40,r:9,l:"Next",t:"Next questions",c:"",d:"1. Under what conditions do organizations come to pursue a particular identity?<br>2. When do practices that express that identity bring real change, and when do they stay symbolic?<br>3. When do the categories and institutional ties organizations rely on for recognition produce unexpected outcomes?",k:"Next"}
   ];
   var E=[["mr77","wz98","root"],["wz98","P1","root"],["wz98","P2","root"],["wz98","P3","root"],
@@ -580,11 +580,11 @@ document.getElementById('copy').addEventListener('click',function(){
   N.forEach(function(n){
     var g=el("g",{"class":"node"+(n.mine?" mine":"")+(n.q?" q":"")+(n.pk?" pk":""),tabindex:"0",role:"button","aria-label":n.t},ng);
     g.setAttribute("transform","translate("+n.x+","+n.y+")");
-    if(n.mine){var pc=el("circle",{r:n.r+6,fill:col(n.g),"class":"pulse"},g);}
+    if(n.mine){var pc=el("circle",{r:n.r+6,fill:n.pk?"var(--pink)":col(n.g),"class":"pulse"},g);}
     el("circle",{r:n.r,fill:n.pk?"var(--pink)":n.q?"var(--accent)":col(n.g)},g);
     var lb=el("text",{x:n.mine?0:n.r+5,y:n.mine?(n.r+20):3,"text-anchor":n.mine?"middle":"start","class":"lbl"},g);
     if(n.mine&&n.l2){lb.textContent="";var t1=el("tspan",{x:0},lb);t1.textContent=n.l;var t2=el("tspan",{x:0,dy:16},lb);t2.textContent=n.l2;}else lb.textContent=n.l;
-    if(n.q){lb.setAttribute("x",n.r+6);lb.setAttribute("y",4);lb.setAttribute("text-anchor","start");}
+    if(n.q&&!n.mine){lb.setAttribute("x",n.r+6);lb.setAttribute("y",4);lb.setAttribute("text-anchor","start");}
     if(n.yr){var y=el("text",{x:n.r+5,y:14,"class":"yr"},g);y.textContent=n.yr;}
     nodes[n.id]=g;
     g.addEventListener("mouseenter",function(){if(!locked||locked==="__f"){setBtns(null);focus(n.id);}});
