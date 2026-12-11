@@ -4,7 +4,46 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Yunhee Han, M.S. candidate in Management (Organization Theory) at Ewha Womans University, applying to PhD programs in Management for Fall 2027.">
-<style>html,body{margin:0;height:100%}[hidden]{display:none!important}img{max-width:100%}</style>
+<style>html,body{margin:0;height:100%}[hidden]{display:none!important}img{max-width:100%}
+/* also working on */
+#r-also .aw{display:flex;flex-direction:column;gap:6px;padding:16px 0 18px;border-top:1px solid var(--rule)}
+#r-also .aw:first-of-type{border-top:0;padding-top:4px}
+#r-also .aw h3{font-family:var(--body);font-weight:600;font-size:1.08rem;line-height:1.35;margin:0}
+#r-also .mtag{display:inline-flex;align-items:center;gap:6px;font-family:var(--ui);font-size:.74rem;font-weight:600;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:3px 10px;width:max-content}
+#r-also .abm{margin-top:8px;border:1px solid var(--rule);border-radius:10px;padding:14px 14px 12px;background:var(--tint)}
+#r-also .abm svg{display:block;width:100%;height:auto;max-height:320px}
+#r-also .abm .e{stroke-width:1.3;transition:stroke-opacity .35s}
+#r-also .abm .e.w{stroke:var(--accent)}
+#r-also .abm .e.b{stroke:var(--muted);stroke-dasharray:3 3}
+#r-also .abm .e.off{stroke-opacity:0}
+#r-also .abm .ai{stroke:#A88A47;stroke-width:1;stroke-opacity:0;transition:stroke-opacity .35s}
+#r-also .abm .ai.on{stroke-opacity:.55}
+#r-also .abm .n{stroke:var(--bg);stroke-width:1.5}
+#r-also .abm .d0{fill:#4E8C6E}#r-also .abm .d1{fill:#5C7E8C}#r-also .abm .d2{fill:#8C6E9A}
+#r-also .abm .hub{fill:#A88A47}
+#r-also .abm .hubt{font-family:var(--ui);font-size:11px;font-weight:600;fill:var(--bg)}
+#r-also .abm label{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-family:var(--ui);font-size:.82rem;font-weight:500;margin-top:8px}
+#r-also .abm input[type=range]{flex:1 1 180px;accent-color:#A88A47}
+#r-also .abm output{font-weight:600;min-width:3ch}
+#r-also .reads{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px;font-family:var(--ui);font-size:.78rem}
+#r-also .reads div{background:var(--bg);border:1px solid var(--rule);border-radius:8px;padding:8px 10px}
+#r-also .reads b{display:block;font-size:1.05rem;color:var(--fg)}
+#r-also .reads .say{color:var(--accent);font-weight:600}
+#r-also .reads .say.warn{color:#A4523A}
+#r-also .toy{font-family:var(--ui);font-size:.74rem;color:var(--muted);margin-top:8px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #r-also .reads .say.warn{color:#F08A70}}
+:root[data-theme="dark"] #r-also .reads .say.warn{color:#F08A70}
+#r-also .abm .e.r{stroke:#A88A47;stroke-dasharray:2 3;stroke-width:1.5}
+#r-also .ctl{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;margin-top:10px;font-family:var(--ui);font-size:.78rem}
+#r-also .ctl .lab{font-weight:600;color:var(--muted);margin-right:2px}
+#r-also .ctl button{font:inherit;font-weight:500;color:var(--fg);background:var(--bg);border:1px solid var(--rule);border-radius:999px;padding:4px 11px;cursor:pointer}
+#r-also .ctl button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--bg)}
+#r-also .ctl button:focus-visible{outline:2px solid #A88A47;outline-offset:2px}
+#r-also .lgd{display:flex;flex-wrap:wrap;gap:4px 14px;font-family:var(--ui);font-size:.72rem;color:var(--muted);margin-top:8px}
+#r-also .lgd i{display:inline-block;width:18px;height:0;border-top:2px solid var(--accent);vertical-align:middle;margin-right:5px}
+#r-also .lgd i.b{border-top:2px dashed var(--muted)}#r-also .lgd i.r{border-top:2px dotted #A88A47}
+@media (prefers-reduced-motion:reduce){#r-also .abm .e,#r-also .abm .ai{transition:none}}
+</style>
 <title>Yunhee Han</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -238,9 +277,9 @@ ul.work li::marker{color:var(--accent)}
   .arc li,.cv dl{grid-template-columns:minmax(0,1fr);gap:6px}
 }
 /* Research map: interactive network of prior work → my papers → next questions */
-#r-map{--warn:#A4523A;--p1:#4E8C6E;--p2:#A88A47;--p3:#5C7E8C;--root:#00663D}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #r-map{--warn:#F08A70;--p1:#8CC4A5;--p2:#D4B77A;--p3:#9BB8C4;--root:#6FCB9B}}
-:root[data-theme="dark"] #r-map{--warn:#F08A70;--p1:#8CC4A5;--p2:#D4B77A;--p3:#9BB8C4;--root:#6FCB9B}
+#r-map{--pink:#C47A93;--warn:#A4523A;--p1:#4E8C6E;--p2:#A88A47;--p3:#5C7E8C;--root:#00663D}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #r-map{--pink:#E5A3B9;--warn:#F08A70;--p1:#8CC4A5;--p2:#D4B77A;--p3:#9BB8C4;--root:#6FCB9B}}
+:root[data-theme="dark"] #r-map{--pink:#E5A3B9;--warn:#F08A70;--p1:#8CC4A5;--p2:#D4B77A;--p3:#9BB8C4;--root:#6FCB9B}
 .rn-note{font-family:var(--ui);font-size:.78rem;color:var(--muted)}
 .rn-legend{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 2px}
 .rn-legend button{font-family:var(--ui);font-size:.76rem;font-weight:500;color:var(--fg);background:var(--bg);border:1px solid var(--rule);border-radius:999px;padding:5px 12px 5px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
@@ -272,6 +311,7 @@ ul.work li::marker{color:var(--accent)}
 #rn-net .node.mine .lbl{font-family:var(--display);font-size:15px;font-weight:600}
 #rn-net .node.mine circle{stroke:var(--fg);stroke-width:2.5}
 #rn-net .node.q .lbl{font-weight:600;fill:var(--accent)}
+#rn-net .node.pk .lbl{fill:var(--pink)}
 #rn-net .node:focus{outline:none}
 #rn-net .node:focus-visible circle{stroke:var(--accent);stroke-width:3}
 #rn-net.dim .node{opacity:.18}
@@ -314,7 +354,7 @@ ul.work li::marker{color:var(--accent)}
         <li>What are the consequences of the practices they adopt?</li>
       </ul>
       <p>To answer them, I use a range of methods, including surveys, quantitative analysis, qualitative fieldwork with interviews and participant observation, and agent-based modeling.</p>
-      <p>I am now writing my master's thesis on what kinds of startup-like self-presentation attract investors, how much, and how.</p>
+      <p>I am now writing my master's thesis, “How Much Buzz Is Too Much? Technology Keywords in Startup Self-Descriptions and Investor Funding,” on what kinds of startup-like self-presentation attract investors, how much, and how.</p>
       <p class="statement">I am applying to PhD programs in Management for Fall 2027.</p>
       <p>I am advised by Prof. Sang-Joon Kim at Ewha Womans University, where I also earned my B.A. in Business Administration.</p>
       <p class="beyond">If you want to know more about me outside of my research, please visit <a class="beyond-go" href="beyond/"><span class="bg-stack" aria-hidden="true"><img src="beyond/img/thumb/shelfie-poetry-booth.jpg" alt=""><img src="beyond/img/thumb/pitching-standing.jpg" alt=""><img src="beyond/img/thumb/good-aom2026-badge.jpg" alt=""></span><span class="bg-word">here</span><span class="bg-arrow" aria-hidden="true">&rarr;</span></a></p>
@@ -418,6 +458,36 @@ ul.work li::marker{color:var(--accent)}
         <p class="sint">Startups may take for granted the practices that make them look like startups. I ask when and why practices adopted to enact an identity produce unintended outcomes.</p>
       </div>
 
+      <div class="stage" id="r-also">
+        <p class="stg">Also working on</p>
+        <article class="aw">
+          <p class="pstat">Working Paper · Preparing for journal submission</p>
+          <h3>What Happens to Departmental Silos When Everyone Asks the Same AI?</h3>
+          <p class="pau"><b>Han, Y.</b>, &amp; Kim, S.-J.</p>
+          <span class="mtag">Agent-based modeling · Python</span>
+          <p>What happens to a firm's network when people in every department ask the same in-house AI agent instead of a colleague? My agent-based simulation, which extends Clement and Puranam (2018), shows that silo ratios can read a firm where everyone is simply less connected as integration. When I add a rule in which relying on the AI weakens people's preference for teammates, team boundaries weaken even between colleagues whose work the AI never replaces.</p>
+          <div class="abm">
+            <svg id="abm-net" viewBox="0 0 600 300" role="img" aria-label="Toy network of three departments and an in-house AI"></svg>
+            <div class="lgd"><span><i></i>Within a department</span><span><i class="b"></i>Across departments</span><span><i class="r"></i>Introduced by the AI</span></div>
+            <div class="ctl" role="group" aria-label="Model rules"><span class="lab">Rules</span>
+              <button type="button" data-rule="m1" aria-pressed="true">M1 · AI answers instead of a colleague</button>
+              <button type="button" data-rule="m2" aria-pressed="false">M2 · AI introduces people across departments</button>
+              <button type="button" data-rule="m3" aria-pressed="false">M3 · Weaker preference for teammates</button></div>
+            <div class="ctl" role="group" aria-label="Which knowledge is documented"><span class="lab">The AI answers only documented knowledge</span>
+              <button type="button" data-cov="eq" aria-pressed="true">Team context documented too</button>
+              <button type="button" data-cov="out" aria-pressed="false">Only company-wide knowledge documented</button></div>
+            <label for="abm-r">How often people ask the AI instead of a colleague <input type="range" id="abm-r" min="0" max="100" value="0" step="5"><output id="abm-o" for="abm-r">0%</output></label>
+
+          </div>
+        </article>
+        <article class="aw">
+          <p class="pstat">Ongoing field research · IRKOM Project</p>
+          <h3>Glocalization of a Korean Social Venture</h3>
+          <span class="mtag">Interviews · Fieldwork · Surveys</span>
+          <p>With Professors Boram Do (Yonsei), Sang-Joon Kim (Ewha), and Sung-Chul Noh (Hitotsubashi), I study JUMP, a Korean social venture, and its triangular mentoring model. Social ventures that work with large companies can easily give up what makes them distinct, and we ask how JUMP keeps its core value as it grows. I write interview questions, join field interviews and site visits, run surveys, and code interview and text data. We presented our findings at IRKOM, Yonsei University, in December 2025 and June 2026.</p>
+        </article>
+      </div>
+
       <p class="pnote">* Presented under an earlier title</p>
     </section>
 
@@ -476,7 +546,7 @@ document.getElementById('copy').addEventListener('click',function(){
     {id:"P3",g:"s3",mine:1,x:705,y:L.s3,r:13,l:"When Big Firms",l2:"Stumble",t:"When Big Firms Stumble, Startups Pay",c:"Han & Kim · Crunchbase, 51,738 U.S. startups",d:"Joining a popular category brings legitimacy spillover, <em>and stigma spillover too</em>.",k:"My paper · Q3 Joining a popular category"},
 
     {id:"T",g:"mine",q:1,x:845,y:L.s2,r:11,l:"Unintended outcomes",t:"When and why do practices adopted to enact an identity produce unintended outcomes?",c:"What ties my papers together",d:"",k:"The question that ties them together"},
-    {id:"TH",g:"mine",q:1,x:845,y:L.s3+40,r:9,l:"Now: master's thesis",t:"What kinds of startup-like self-presentation attract investors, how much, and how",c:"Master's thesis, in progress",d:"",k:"Now"},
+    {id:"TH",g:"mine",q:1,pk:1,x:845,y:L.s3+40,r:10,l:"Now: master's thesis",t:"How Much Buzz Is Too Much? Technology Keywords in Startup Self-Descriptions and Investor Funding",c:"Master's thesis, in progress",d:"",k:"Now"},
     {id:"NX",g:"mine",q:1,x:845,y:L.s1-40,r:9,l:"Next",t:"Next questions",c:"",d:"1. Under what conditions do organizations come to pursue a particular identity?<br>2. When do practices that express that identity bring real change, and when do they stay symbolic?<br>3. When do the categories and institutional ties organizations rely on for recognition produce unexpected outcomes?",k:"Next"}
   ];
   var E=[["mr77","wz98","root"],["wz98","P1","root"],["wz98","P2","root"],["wz98","P3","root"],
@@ -508,10 +578,10 @@ document.getElementById('copy').addEventListener('click',function(){
   // nodes
   var ng=el("g",{}),nodes={};
   N.forEach(function(n){
-    var g=el("g",{"class":"node"+(n.mine?" mine":"")+(n.q?" q":""),tabindex:"0",role:"button","aria-label":n.t},ng);
+    var g=el("g",{"class":"node"+(n.mine?" mine":"")+(n.q?" q":"")+(n.pk?" pk":""),tabindex:"0",role:"button","aria-label":n.t},ng);
     g.setAttribute("transform","translate("+n.x+","+n.y+")");
     if(n.mine){var pc=el("circle",{r:n.r+6,fill:col(n.g),"class":"pulse"},g);}
-    el("circle",{r:n.r,fill:n.q?"var(--accent)":col(n.g)},g);
+    el("circle",{r:n.r,fill:n.pk?"var(--pink)":n.q?"var(--accent)":col(n.g)},g);
     var lb=el("text",{x:n.mine?0:n.r+5,y:n.mine?(n.r+20):3,"text-anchor":n.mine?"middle":"start","class":"lbl"},g);
     if(n.mine&&n.l2){lb.textContent="";var t1=el("tspan",{x:0},lb);t1.textContent=n.l;var t2=el("tspan",{x:0,dy:16},lb);t2.textContent=n.l2;}else lb.textContent=n.l;
     if(n.q){lb.setAttribute("x",n.r+6);lb.setAttribute("y",4);lb.setAttribute("text-anchor","start");}
@@ -535,7 +605,7 @@ document.getElementById('copy').addEventListener('click',function(){
     setBtns(null);}
   var tip=document.getElementById("rn-tip"),inner=document.querySelector(".rn-inner");
   function focus(id){var n=byId[id];light(neighbors(id));
-    tip.style.setProperty("--pc",n.q?"var(--accent)":col(n.g));
+    tip.style.setProperty("--pc",n.pk?"var(--pink)":n.q?"var(--accent)":col(n.g));
     tip.innerHTML='<span class="k">'+(n.k||(n.g==="root"?"Common root":"Builds on"))+'</span><p class="t">'+n.t+'</p>'+(n.c?'<p class="c">'+n.c+'</p>':'')+(n.m?'<span class="m">'+n.m+'</span>':'')+(n.d?'<p class="g">'+n.d+'</p>':'');
     tip.hidden=false;
     var sc=inner.clientWidth/1000,px=n.x*sc,py=n.y*sc,tw=tip.offsetWidth,th=tip.offsetHeight,gap=(n.r+8)*sc;
@@ -557,5 +627,36 @@ document.getElementById('copy').addEventListener('click',function(){
 })();
 </script>
 
+
+<script>
+(function(){
+  var svg=document.getElementById("abm-net");if(!svg)return;
+  var NS="http://www.w3.org/2000/svg",seed=7;function rnd(){seed=(seed*16807)%2147483647;return (seed-1)/2147483646;}
+  var C=[[120,150],[300,95],[480,150]],nodes=[];
+  for(var d=0;d<3;d++)for(var k=0;k<7;k++){var a=k/7*Math.PI*2+d,rr=k?52:0;nodes.push({d:d,x:C[d][0]+Math.cos(a)*rr,y:C[d][1]+Math.sin(a)*rr*0.85});}
+  var hub={x:300,y:245},edges=[],cand=[];
+  for(var i=0;i<nodes.length;i++)for(var j=i+1;j<nodes.length;j++){var same=nodes[i].d===nodes[j].d,p=rnd();
+    if(p<(same?0.55:0.07))edges.push({i:i,j:j,w:same,u:rnd(),u3:rnd()});
+    else if(!same&&p<0.17)cand.push({i:i,j:j,u2:rnd(),u3:rnd()});}
+  function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);return e;}
+  function line(e,c){var a=nodes[e.i],b=nodes[e.j];e.el=el("line",{x1:a.x,y1:a.y,x2:b.x,y2:b.y,"class":"e "+c});svg.appendChild(e.el);}
+  var spokes=nodes.map(function(n){var l=el("line",{x1:n.x,y1:n.y,x2:hub.x,y2:hub.y,"class":"ai"});l._u=rnd();svg.appendChild(l);return l;});
+  cand.forEach(function(e){line(e,"b off");});
+  edges.forEach(function(e){line(e,e.w?"w":"b");});
+  nodes.forEach(function(n){svg.appendChild(el("circle",{cx:n.x,cy:n.y,r:7,"class":"n d"+n.d}));});
+  svg.appendChild(el("circle",{cx:hub.x,cy:hub.y,r:17,"class":"hub"}));var t=el("text",{x:hub.x,y:hub.y+4,"text-anchor":"middle","class":"hubt"});t.textContent="AI";svg.appendChild(t);
+  var on={m1:true,m2:false,m3:false},cov="eq";
+  var inp=document.getElementById("abm-r"),out=document.getElementById("abm-o"),box=svg.parentNode;
+  function upd(){var r=inp.value/100;out.textContent=inp.value+"%";
+    var cin=cov==="eq"?0.65:0.2,cout=cov==="eq"?0.3:0.5,m3=on.m3?r:0;
+    edges.forEach(function(e){var sub=on.m1&&e.u<r*(e.w?cin:cout);var pref=e.w&&!sub&&e.u3<m3*0.4;e.el.classList.toggle("off",sub||pref);});
+    cand.forEach(function(e){var ref=on.m2&&e.u2<r*0.45,shift=!ref&&e.u3<m3*0.35;
+      e.el.classList.toggle("off",!(ref||shift));e.el.classList.toggle("r",ref);e.el.classList.toggle("b",!ref);});
+    var use=(on.m1||on.m2)?r:0;spokes.forEach(function(l){l.classList.toggle("on",l._u<use);});}
+  box.querySelectorAll("[data-rule]").forEach(function(btn){btn.addEventListener("click",function(){var k=btn.getAttribute("data-rule");on[k]=!on[k];btn.setAttribute("aria-pressed",on[k]);upd();});});
+  box.querySelectorAll("[data-cov]").forEach(function(btn){btn.addEventListener("click",function(){cov=btn.getAttribute("data-cov");box.querySelectorAll("[data-cov]").forEach(function(o){o.setAttribute("aria-pressed",o===btn);});upd();});});
+  inp.addEventListener("input",upd);upd();
+})();
+</script>
 </body>
 </html>
