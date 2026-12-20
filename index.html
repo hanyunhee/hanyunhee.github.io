@@ -42,6 +42,31 @@
 #r-also .lgd{display:flex;flex-wrap:wrap;gap:4px 14px;font-family:var(--ui);font-size:.72rem;color:var(--muted);margin-top:8px}
 #r-also .lgd i{display:inline-block;width:18px;height:0;border-top:2px solid var(--accent);vertical-align:middle;margin-right:5px}
 #r-also .lgd i.b{border-top:2px dashed var(--muted)}#r-also .lgd i.r{border-top:2px dotted #A88A47}
+#r-also .ol-wrap{margin-top:8px;border:1px solid var(--rule);border-radius:10px;padding:14px;background:var(--tint);--l0:var(--accent);--l1:#5B7FA6;--l2:#8A8F8C}
+#r-also .ol-charts{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+#r-also .ol-c h4{font-family:var(--ui);font-size:.8rem;font-weight:600;margin:0 0 2px;color:var(--fg)}
+#r-also .ol-c p.s{font-family:var(--ui);font-size:.72rem;color:var(--muted);margin:0 0 6px}
+#r-also .ol-c svg{display:block;width:100%;height:auto;overflow:visible}
+#r-also .ol-c .ax line{stroke:var(--rule)}#r-also .ol-c .ax text{font-family:var(--ui);font-size:9px;fill:var(--muted)}
+#r-also .ol-c path.ln{fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#r-also .ol-c .l0{stroke:var(--l0)}#r-also .ol-c .l1{stroke:var(--l1)}#r-also .ol-c .l2{stroke:var(--l2);stroke-dasharray:5 4}
+#r-also .ol-c .end{font-family:var(--ui);font-size:10px;font-weight:700}
+#r-also .ol-c .e0{fill:var(--l0)}#r-also .ol-c .e1{fill:var(--l1)}#r-also .ol-c .e2{fill:var(--l2)}
+#r-also .ol-c .gap{stroke:var(--fg);stroke-width:1}#r-also .ol-c .gapt{font-family:var(--ui);font-size:10px;font-weight:700;fill:var(--fg)}
+#r-also .ol-c .hv{stroke:var(--muted);stroke-dasharray:2 3}
+#r-also .ol-c .hide{display:none}
+#r-also .ol-key{display:flex;flex-wrap:wrap;gap:6px 8px;margin-top:10px;font-family:var(--ui);font-size:.76rem}
+#r-also .ol-key button{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--rule);border-radius:999px;padding:4px 11px 4px 9px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+#r-also .ol-key button i{width:16px;height:0;border-top:3px solid var(--c)}
+#r-also .ol-key button.d i{border-top-style:dashed}
+#r-also .ol-key button[aria-pressed="false"]{opacity:.45}
+#r-also .ol-run{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:10px;font-family:var(--ui);font-size:.78rem}
+#r-also .ol-run button{font:inherit;font-weight:600;color:var(--bg);background:var(--accent);border:0;border-radius:999px;padding:6px 14px;cursor:pointer}
+#r-also .ol-run button:focus-visible,#r-also .ol-key button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#r-also .ol-run output{color:var(--muted)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #r-also .ol-wrap{--l1:#8FB0D4}}
+:root[data-theme="dark"] #r-also .ol-wrap{--l1:#8FB0D4}
+@media (max-width:560px){#r-also .ol-charts{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){#r-also .abm .e,#r-also .abm .ai{transition:none}}
 </style>
 <title>Yunhee Han</title>
@@ -482,6 +507,25 @@ ul.work li::marker{color:var(--accent)}
           </div>
         </article>
         <article class="aw">
+          <p class="pstat">Working Paper</p>
+          <h3>When Employees Ask an In-House AI Instead of Colleagues, How Fast and How Accurately Do Organizations Learn?</h3>
+          <p class="pau"><b>Han, Y.</b>, &amp; Kim, S.-J.</p>
+          <span class="mtag">Agent-based modeling · Python</span>
+          <p>When employees ask an in-house AI instead of their colleagues, how fast and how accurately does an organization learn a new problem that nobody has solved yet? Building on March's (1991) framework of exploration and exploitation, Miller et al. (2006) showed that learning among peers, especially the slow spread of tacit knowledge, keeps a diversity of beliefs alive and leads to more accurate knowledge. I extend their model with an in-house AI that can carry part of the tacit knowledge employees leave in their work logs, and I compare firms on two outcomes, learning speed and final accuracy. For learning speed, the firm using the AI learned more slowly for both explicit and tacit knowledge, because the AI does not know a new answer at first and employees learn less from colleagues. For final accuracy, tacit knowledge eventually spread, but for explicit knowledge the correct answers held by a few employees were blocked by wrong answers in company documents and never spread.</p>
+          <div class="ol-wrap" id="ol">
+            <div class="ol-charts">
+              <div class="ol-c"><h4>Explicit knowledge</h4><p class="s">Written in company documents</p><svg data-k="ex" viewBox="0 0 300 190" role="img" aria-label="Knowledge score over time for explicit knowledge"></svg></div>
+              <div class="ol-c"><h4>Tacit knowledge</h4><p class="s">Not written down</p><svg data-k="ta" viewBox="0 0 300 190" role="img" aria-label="Knowledge score over time for tacit knowledge"></svg></div>
+            </div>
+            <div class="ol-key" role="group" aria-label="Show or hide a firm">
+              <button type="button" data-l="0" aria-pressed="true" style="--c:var(--l0)"><i></i>Firm without AI</button>
+              <button type="button" data-l="1" aria-pressed="true" style="--c:var(--l1)"><i></i>AI learns from documents and work logs</button>
+              <button type="button" data-l="2" aria-pressed="true" class="d" style="--c:var(--l2)"><i></i>AI learns from documents only</button>
+            </div>
+            <div class="ol-run"><button type="button" id="ol-go">▶ A new problem appears</button><output id="ol-t">Employees ask the AI instead of a colleague half the time. Hover over or tap a chart to compare.</output></div>
+          </div>
+        </article>
+        <article class="aw">
           <p class="pstat">Ongoing field research · IRKOM Project</p>
           <h3>Glocalization of a Korean Social Venture</h3>
           <span class="mtag">Interviews · Fieldwork · Surveys</span>
@@ -657,6 +701,54 @@ document.getElementById('copy').addEventListener('click',function(){
   box.querySelectorAll("[data-rule]").forEach(function(btn){btn.addEventListener("click",function(){var k=btn.getAttribute("data-rule");on[k]=!on[k];btn.setAttribute("aria-pressed",on[k]);upd();});});
   box.querySelectorAll("[data-cov]").forEach(function(btn){btn.addEventListener("click",function(){cov=btn.getAttribute("data-cov");box.querySelectorAll("[data-cov]").forEach(function(o){o.setAttribute("aria-pressed",o===btn);});upd();});});
   inp.addEventListener("input",upd);upd();
+})();
+</script>
+<script>
+(function(){
+  var box=document.getElementById("ol");if(!box)return;
+  // Knowledge score on new-problem items over periods. Values at periods 10 and 99 are from the paper's results; the shape in between follows its Figure 1.
+  var K={ex:[[[0,0],[2,18],[4,30],[6,36],[10,36.3],[15,38.5],[20,40],[40,41.3],[99,42]],[[0,0],[2,12],[4,20],[7,24.6],[99,24.6]],[[0,0],[2,13],[4,21],[7,26.3],[99,26.3]]],
+         ta:[[[0,0],[3,35],[6,62],[10,80.2],[15,89],[20,93],[30,96],[50,98],[99,98.8]],[[0,0],[3,22],[6,42],[10,62],[15,75],[20,83],[30,91],[40,95],[60,97],[99,97.8]],[[0,0],[3,16],[6,32],[10,47.1],[15,60],[20,70],[30,82],[40,89],[55,94],[99,96.8]]]};
+  function prep(c){var n=c.length,d=[],m=[];for(var i=0;i<n-1;i++)d.push((c[i+1][1]-c[i][1])/(c[i+1][0]-c[i][0]));
+    m[0]=d[0];m[n-1]=d[n-2];for(i=1;i<n-1;i++)m[i]=(d[i-1]*d[i]<=0)?0:(d[i-1]+d[i])/2;
+    for(i=0;i<n-1;i++){if(d[i]===0){m[i]=m[i+1]=0;continue;}var a=m[i]/d[i],b=m[i+1]/d[i],h=a*a+b*b;if(h>9){var r=3/Math.sqrt(h);m[i]=r*a*d[i];m[i+1]=r*b*d[i];}}c.m=m;}
+  function at(c,t){if(!c.m)prep(c);for(var i=1;i<c.length;i++)if(t<=c[i][0]){var x0=c[i-1][0],x1=c[i][0],h=x1-x0,u=(t-x0)/h,y0=c[i-1][1],y1=c[i][1];
+    return (2*u*u*u-3*u*u+1)*y0+(u*u*u-2*u*u+u)*h*c.m[i-1]+(-2*u*u*u+3*u*u)*y1+(u*u*u-u*u)*h*c.m[i];}return c[c.length-1][1];}
+  var NS="http://www.w3.org/2000/svg",L=34,R=270,T=8,B=162;
+  function X(t){return L+(R-L)*Math.sqrt(t/99);}function Y(v){return B-(B-T)*v/100;}
+  function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;}
+  var charts=[].slice.call(box.querySelectorAll("svg")).map(function(svg){
+    var k=svg.getAttribute("data-k"),ax=el("g",{"class":"ax"},svg);
+    [0,25,50,75,100].forEach(function(v){el("line",{x1:L,x2:R,y1:Y(v),y2:Y(v)},ax);el("text",{x:L-6,y:Y(v)+3,"text-anchor":"end"},ax).textContent=v;});
+    [0,5,10,25,50,99].forEach(function(t){el("text",{x:X(t),y:B+13,"text-anchor":"middle"},ax).textContent=t;});
+    el("text",{x:(L+R)/2,y:B+26,"text-anchor":"middle"},ax).textContent="Periods after a new problem appears";
+    var hv=el("line",{x1:0,x2:0,y1:T,y2:B,"class":"hv hide"},svg);
+    var lines=[0,1,2].map(function(i){return el("path",{"class":"ln l"+i},svg);});
+    var ends=[0,1,2].map(function(i){return el("text",{"class":"end e"+i,x:R+5},svg);});
+    var gap=el("line",{"class":"gap hide"},svg),gapt=el("text",{"class":"gapt hide"},svg);
+    var mk=null;if(k==="ta"){mk=el("g",{"class":"mk"},svg);el("line",{x1:X(10),x2:X(10),y1:T,y2:B,"class":"hv"},mk);var mt=el("text",{x:X(10)+4,y:T+8,"class":"gapt"},mk);mt.textContent="Period 10";}
+    var dots=[];if(k==="ta")[0,1,2].forEach(function(i){var g=el("g",{},svg);el("circle",{cx:X(10),cy:Y(at(K.ta[i],10)),r:3.5,"class":"e"+i},g);var tx=el("text",{x:X(10)-5,y:Y(at(K.ta[i],10))+3,"text-anchor":"end","class":"end e"+i},g);tx.textContent=Math.round(at(K.ta[i],10));dots.push(g);});
+    return {k:k,svg:svg,lines:lines,ends:ends,hv:hv,gap:gap,gapt:gapt,mk:mk,dots:dots};});
+  var on=[true,true,true],t=99,timer=null,out=document.getElementById("ol-t");
+  function draw(tt,hover){charts.forEach(function(c){var cv=K[c.k],vals=[];
+    c.lines.forEach(function(p,i){var d="";for(var s=0;s<=tt;s+=0.5){d+=(s?"L":"M")+X(s).toFixed(1)+","+Y(at(cv[i],s)).toFixed(1);}p.setAttribute("d",d);p.classList.toggle("hide",!on[i]);vals.push(at(cv[i],hover!=null?hover:tt));});
+    var ys=[];c.ends.forEach(function(e,i){var y=Y(vals[i])+3;ys.push([y,i]);e.textContent=Math.round(vals[i]);e.classList.toggle("hide",!on[i]);});
+    ys.sort(function(a,b){return a[0]-b[0];});for(var j=1;j<ys.length;j++)if(ys[j][0]-ys[j-1][0]<11)ys[j][0]=ys[j-1][0]+11;
+    ys.forEach(function(q){c.ends[q[1]].setAttribute("y",q[0]);c.ends[q[1]].setAttribute("x",hover!=null?X(hover)+5:X(tt)+5);});
+    c.hv.classList.toggle("hide",hover==null);if(hover!=null){c.hv.setAttribute("x1",X(hover));c.hv.setAttribute("x2",X(hover));}
+    var fin=hover==null&&tt>=99;if(c.mk){c.mk.classList.toggle("hide",!fin);c.dots.forEach(function(g,i){g.classList.toggle("hide",!fin||!on[i]);});}
+    var showGap=fin&&on[0]&&on[1]&&c.k==="ex";
+    c.gap.classList.toggle("hide",!showGap);c.gapt.classList.toggle("hide",!showGap);
+    if(showGap){var x=R-14;c.gap.setAttribute("x1",x);c.gap.setAttribute("x2",x);c.gap.setAttribute("y1",Y(vals[0]));c.gap.setAttribute("y2",Y(vals[1]));
+      c.gapt.setAttribute("x",x-4);c.gapt.setAttribute("y",(Y(vals[0])+Y(vals[1]))/2+3);c.gapt.setAttribute("text-anchor","end");c.gapt.textContent=Math.round(vals[0]-vals[1])+" points lower";}
+  });}
+  function play(){clearInterval(timer);t=0;draw(t);timer=setInterval(function(){t+=1;draw(t);out.textContent="Period "+t+" of 99";if(t>=99){clearInterval(timer);out.textContent="Period 99, just before the next new problem. Hover over or tap a chart to compare.";}},45);}
+  document.getElementById("ol-go").addEventListener("click",play);
+  box.querySelectorAll("[data-l]").forEach(function(b){b.addEventListener("click",function(){var i=+b.getAttribute("data-l");on[i]=!on[i];b.setAttribute("aria-pressed",on[i]);draw(t);});});
+  charts.forEach(function(c){
+    function mv(ev){if(t<99)return;var r=c.svg.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width*300;if(x<L||x>R){draw(t);return;}var u=(x-L)/(R-L);draw(t,Math.round(u*u*99));out.textContent="Period "+Math.round(u*u*99);}
+    c.svg.addEventListener("pointermove",mv);c.svg.addEventListener("pointerleave",function(){draw(t);if(t>=99)out.textContent="Period 99, just before the next new problem. Hover over or tap a chart to compare.";});});
+  draw(t);
 })();
 </script>
 </body>
