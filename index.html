@@ -714,7 +714,7 @@ document.getElementById('copy').addEventListener('click',function(){
     for(i=0;i<n-1;i++){if(d[i]===0){m[i]=m[i+1]=0;continue;}var a=m[i]/d[i],b=m[i+1]/d[i],h=a*a+b*b;if(h>9){var r=3/Math.sqrt(h);m[i]=r*a*d[i];m[i+1]=r*b*d[i];}}c.m=m;}
   function at(c,t){if(!c.m)prep(c);for(var i=1;i<c.length;i++)if(t<=c[i][0]){var x0=c[i-1][0],x1=c[i][0],h=x1-x0,u=(t-x0)/h,y0=c[i-1][1],y1=c[i][1];
     return (2*u*u*u-3*u*u+1)*y0+(u*u*u-2*u*u+u)*h*c.m[i-1]+(-2*u*u*u+3*u*u)*y1+(u*u*u-u*u)*h*c.m[i];}return c[c.length-1][1];}
-  var NS="http://www.w3.org/2000/svg",L=34,R=270,T=8,B=162;
+  var NS="http://www.w3.org/2000/svg",L=40,R=270,T=8,B=162;
   function X(t){return L+(R-L)*Math.sqrt(t/99);}function Y(v){return B-(B-T)*v/100;}
   function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;}
   var charts=[].slice.call(box.querySelectorAll("svg")).map(function(svg){
@@ -722,6 +722,7 @@ document.getElementById('copy').addEventListener('click',function(){
     [0,25,50,75,100].forEach(function(v){el("line",{x1:L,x2:R,y1:Y(v),y2:Y(v)},ax);el("text",{x:L-6,y:Y(v)+3,"text-anchor":"end"},ax).textContent=v;});
     [0,5,10,25,50,99].forEach(function(t){el("text",{x:X(t),y:B+13,"text-anchor":"middle"},ax).textContent=t;});
     el("text",{x:(L+R)/2,y:B+26,"text-anchor":"middle"},ax).textContent="Periods after a new problem appears";
+    el("text",{x:-(T+B)/2,y:9,"text-anchor":"middle",transform:"rotate(-90)"},ax).textContent="Knowledge score";
     var hv=el("line",{x1:0,x2:0,y1:T,y2:B,"class":"hv hide"},svg);
     var lines=[0,1,2].map(function(i){return el("path",{"class":"ln l"+i},svg);});
     var ends=[0,1,2].map(function(i){return el("text",{"class":"end e"+i,x:R+5},svg);});
