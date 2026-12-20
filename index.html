@@ -518,9 +518,9 @@ ul.work li::marker{color:var(--accent)}
               <div class="ol-c"><h4>Tacit knowledge</h4><p class="s">Not written down</p><svg data-k="ta" viewBox="0 0 300 190" role="img" aria-label="Knowledge score over time for tacit knowledge"></svg></div>
             </div>
             <div class="ol-key" role="group" aria-label="Show or hide a firm">
-              <button type="button" data-l="0" aria-pressed="true" style="--c:var(--l0)"><i></i>Firm without AI</button>
-              <button type="button" data-l="1" aria-pressed="true" style="--c:var(--l1)"><i></i>AI learns from documents and work logs</button>
-              <button type="button" data-l="2" aria-pressed="true" class="d" style="--c:var(--l2)"><i></i>AI learns from documents only</button>
+              <button type="button" data-l="0" aria-pressed="true" style="--c:var(--l0)"><i></i>Intranet firm</button>
+              <button type="button" data-l="1" aria-pressed="true" style="--c:var(--l1)"><i></i>Tacit-learning AI firm</button>
+              <button type="button" data-l="2" aria-pressed="true" class="d" style="--c:var(--l2)"><i></i>Explicit-only AI firm</button>
             </div>
             <div class="ol-run"><button type="button" id="ol-go">▶ A new problem appears</button><output id="ol-t">Employees ask the AI instead of a colleague half the time. Hover over or tap a chart to compare.</output></div>
           </div>
@@ -748,7 +748,8 @@ document.getElementById('copy').addEventListener('click',function(){
   charts.forEach(function(c){
     function mv(ev){if(t<99)return;var r=c.svg.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width*300;if(x<L||x>R){draw(t);return;}var u=(x-L)/(R-L);draw(t,Math.round(u*u*99));out.textContent="Period "+Math.round(u*u*99);}
     c.svg.addEventListener("pointermove",mv);c.svg.addEventListener("pointerleave",function(){draw(t);if(t>=99)out.textContent="Period 99, just before the next new problem. Hover over or tap a chart to compare.";});});
-  draw(t);
+  var io=("IntersectionObserver" in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();play();}});},{threshold:0.4}):null;
+  if(io&&!matchMedia("(prefers-reduced-motion: reduce)").matches){t=0;draw(0);io.observe(box);}else draw(t);
 })();
 </script>
 </body>
