@@ -67,6 +67,22 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #r-also .ol-wrap{--l1:#8FB0D4}}
 :root[data-theme="dark"] #r-also .ol-wrap{--l1:#8FB0D4}
 @media (max-width:560px){#r-also .ol-charts{grid-template-columns:1fr}}
+#r-also .aig{margin:10px 0 4px;padding:18px 18px 16px;border-radius:12px;background:var(--accent);color:var(--bg)}
+#r-also .aig .k{font-family:var(--ui);font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.8;margin:0}
+#r-also .aig h3{font-family:var(--display);font-size:1.5rem;font-weight:600;line-height:1.2;margin:4px 0 12px;color:var(--bg)}
+#r-also .aig .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#r-also .aig a{display:block;text-decoration:none;color:var(--bg);border:1px solid rgba(255,255,255,.45);border-radius:10px;padding:10px 12px;transition:background .2s}
+#r-also .aig a:hover,#r-also .aig a:focus-visible{background:rgba(255,255,255,.12)}
+#r-also .aig a b{display:block;font-family:var(--ui);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
+#r-also .aig a span{display:block;font-family:var(--body);font-size:1rem;line-height:1.3;margin-top:3px}
+#r-also .aig a span::after{content:" \2193"}
+#r-also .ltag{display:inline-block;font-family:var(--ui);font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--bg);background:var(--accent);border-radius:4px;padding:2px 7px;margin-right:6px;vertical-align:1px}
+#r-also .grp{font-family:var(--body);font-size:1.12rem;font-weight:600;color:var(--fg);margin:18px 0 0;padding-bottom:6px;border-bottom:2px solid var(--accent)}
+#r-also .grp+.aw{border-top:0;padding-top:12px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #r-also .aig a{border-color:rgba(0,0,0,.3)}}
+:root[data-theme="dark"] #r-also .aig a{border-color:rgba(0,0,0,.3)}
+#r-also .aig+.aw{border-top:0;padding-top:14px}
+@media (max-width:560px){#r-also .aig .two{grid-template-columns:1fr}#r-also .aig h3{font-size:1.3rem}}
 @media (prefers-reduced-motion:reduce){#r-also .abm .e,#r-also .abm .ai{transition:none}}
 </style>
 <title>Yunhee Han</title>
@@ -486,8 +502,16 @@ ul.work li::marker{color:var(--accent)}
 
       <div class="stage" id="r-also">
         <p class="stg">Also working on</p>
-        <article class="aw">
-          <p class="pstat">Working Paper · Preparing for journal submission</p>
+        <div class="aig">
+          <p class="k">In-house AI and organizations</p>
+          <h3>What happens to an organization when employees ask an in-house AI instead of their colleagues?</h3>
+          <div class="two">
+            <a href="#aw-silo"><b>Structure</b><span>Do departmental silos break down?</span></a>
+            <a href="#aw-learn"><b>Learning</b><span>Does the organization learn faster and more accurately?</span></a>
+          </div>
+        </div>
+        <article class="aw" id="aw-silo">
+          <p class="pstat"><span class="ltag">Structure</span>Working Paper · Preparing for journal submission</p>
           <h3>What Happens to Departmental Silos When Everyone Asks the Same AI?</h3>
           <p class="pau"><b>Han, Y.</b>, &amp; Kim, S.-J.</p>
           <span class="mtag">Agent-based modeling · Python</span>
@@ -506,8 +530,8 @@ ul.work li::marker{color:var(--accent)}
 
           </div>
         </article>
-        <article class="aw">
-          <p class="pstat">Working Paper</p>
+        <article class="aw" id="aw-learn">
+          <p class="pstat"><span class="ltag">Learning</span>Working Paper</p>
           <h3>When Employees Ask an In-House AI Instead of Colleagues, How Fast and How Accurately Do Organizations Learn?</h3>
           <p class="pau"><b>Han, Y.</b>, &amp; Kim, S.-J.</p>
           <span class="mtag">Agent-based modeling · Python</span>
@@ -525,6 +549,7 @@ ul.work li::marker{color:var(--accent)}
             <div class="ol-run"><button type="button" id="ol-go">▶ A new problem appears</button><output id="ol-t">Employees ask the AI instead of a colleague half the time. Hover over or tap a chart to compare.</output></div>
           </div>
         </article>
+        <p class="grp">Field Research</p>
         <article class="aw">
           <p class="pstat">Ongoing field research · IRKOM Project</p>
           <h3>Glocalization of a Korean Social Venture</h3>
